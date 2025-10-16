@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.FlightMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <sql id="Flight_Basic_Column">
+        flightId, flightNumber, airline, route, airport,
+        scheduledTime, actualTime, status
+    </sql>
+
+    <sql id="Flight_Delay_Column">
+        ${Flight_Basic_Column}, delayMinutes, delayReason
+    </sql>
+
+    <sql id="Flight_Detail_Column">
+        ${Flight_Delay_Column}, aircraftNumber, aircraftType, segment
+    </sql>
+
+    <sql id="Flight_Audit_Column">
+        ${Flight_Detail_Column}, createTime, updateTime, isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="FlightBasicResultMap" type="com.airport.flightdelay.model.entity.Flight">
+        <id property="flightId" column="flightId" />
+        <result property="flightNumber" column="flightNumber" />
+        <result property="airline" column="airline" />
+        <result property="route" column="route" />
+        <result property="airport" column="airport" />
+        <result property="scheduledTime" column="scheduledTime" />
+        <result property="actualTime" column="actualTime" />
+        <result property="status" column="status" />
+    </resultMap>
+
+    <resultMap id="FlightDelayResultMap" type="com.airport.flightdelay.model.entity.Flight"
+               extends="FlightBasicResultMap">
+        <result property="delayMinutes" column="delayMinutes" />
+        <result property="delayReason" column="delayReason" />
+    </resultMap>
+
+    <resultMap id="FlightDetailResultMap" type="com.airport.flightdelay.model.entity.Flight"
+               extends="FlightDelayResultMap">
+        <result property="aircraftNumber" column="aircraftNumber" />
+        <result property="aircraftType" column="aircraftType" />
+        <result property="segment" column="segment" />
+    </resultMap>
+
+    <!-- 场景化查询 -->
+    <select id="listDelayFlights" resultMap="FlightDelayResultMap">
+        SELECT <include refid="Flight_Delay_Column" />
+        FROM flight
+        WHERE delayMinutes > 0
+        AND isDelete = 0
+        ORDER BY scheduledTime DESC
+    </select>
+
+    <select id="getFlightDetail" parameterType="java.lang.Long" resultMap="FlightDetailResultMap">
+        SELECT <include refid="Flight_Detail_Column" />
+        FROM flight
+        WHERE flightId = #{flightId}
+        AND isDelete = 0
+    </select>
+</mapper>

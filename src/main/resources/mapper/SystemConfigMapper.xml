@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.SystemConfigMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <!-- 列表场景：配置项基本信息 -->
+    <sql id="SystemConfig_List_Column">
+        system_configId,
+        configKey,
+        configDesc
+    </sql>
+
+    <!-- 详情场景：含配置值 -->
+    <sql id="SystemConfig_Detail_Column">
+        system_configId,
+        configKey,
+        configValue,
+        configDesc
+    </sql>
+
+    <!-- 管理场景：含启用状态 -->
+    <sql id="SystemConfig_Manage_Column">
+        ${SystemConfig_Detail_Column},
+        isEnabled
+    </sql>
+
+    <!-- 审计场景：含时间和删除状态 -->
+    <sql id="SystemConfig_Audit_Column">
+        createTime,
+        updateTime,
+        isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="SystemConfigListResultMap" type="com.airport.flightdelay.model.entity.SystemConfig">
+        <id property="system_configId" column="system_configId" />
+        <result property="configKey" column="configKey" />
+        <result property="configDesc" column="configDesc" />
+    </resultMap>
+
+    <resultMap id="SystemConfigDetailResultMap" type="com.airport.flightdelay.model.entity.SystemConfig" extends="SystemConfigListResultMap">
+        <result property="configValue" column="configValue" />
+    </resultMap>
+
+    <resultMap id="SystemConfigManageResultMap" type="com.airport.flightdelay.model.entity.SystemConfig" extends="SystemConfigDetailResultMap">
+        <result property="isEnabled" column="isEnabled" />
+    </resultMap>
+
+    <resultMap id="SystemConfigAuditResultMap" type="com.airport.flightdelay.model.entity.SystemConfig" extends="SystemConfigManageResultMap">
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <!-- 场景化查询示例 -->
+    <select id="listConfigForFront" resultMap="SystemConfigListResultMap">
+        SELECT
+        <include refid="SystemConfig_List_Column" />
+        FROM
+        system_config
+        WHERE
+        isEnabled = 1
+        AND isDelete = 0
+        ORDER BY
+        configKey ASC
+    </select>
+
+    <select id="getConfigForEdit" parameterType="java.lang.String" resultMap="SystemConfigManageResultMap">
+        SELECT
+        <include refid="SystemConfig_Manage_Column" />,
+        <include refid="SystemConfig_Audit_Column" />
+        FROM
+        system_config
+        WHERE
+        configKey = #{configKey}
+        AND isDelete = 0
+    </select>
+
+</mapper>

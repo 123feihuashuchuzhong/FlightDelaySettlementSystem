@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.DictionaryMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <!-- 列表场景：基础字典数据 -->
+    <sql id="Dictionary_List_Column">
+        dictionaryId,
+        dictType,
+        dictCode,
+        dictValue
+    </sql>
+
+    <!-- 详情场景：含排序和描述 -->
+    <sql id="Dictionary_Detail_Column">
+        dictionaryId,
+        dictType,
+        dictCode,
+        dictValue,
+        sortOrder,
+        description
+    </sql>
+
+    <!-- 管理场景：含启用状态 -->
+    <sql id="Dictionary_Manage_Column">
+        ${Dictionary_Detail_Column},
+        isEnabled
+    </sql>
+
+    <!-- 审计场景：含时间和删除状态 -->
+    <sql id="Dictionary_Audit_Column">
+        createTime,
+        updateTime,
+        isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="DictionaryListResultMap" type="com.airport.flightdelay.model.entity.Dictionary">
+        <id property="dictionaryId" column="dictionaryId" />
+        <result property="dictType" column="dictType" />
+        <result property="dictCode" column="dictCode" />
+        <result property="dictValue" column="dictValue" />
+    </resultMap>
+
+    <resultMap id="DictionaryDetailResultMap" type="com.airport.flightdelay.model.entity.Dictionary" extends="DictionaryListResultMap">
+        <result property="sortOrder" column="sortOrder" />
+        <result property="description" column="description" />
+    </resultMap>
+
+    <resultMap id="DictionaryManageResultMap" type="com.airport.flightdelay.model.entity.Dictionary" extends="DictionaryDetailResultMap">
+        <result property="isEnabled" column="isEnabled" />
+    </resultMap>
+
+    <resultMap id="DictionaryAuditResultMap" type="com.airport.flightdelay.model.entity.Dictionary" extends="DictionaryManageResultMap">
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <!-- 场景化查询示例 -->
+    <select id="listDictionaryByType" parameterType="java.lang.String" resultMap="DictionaryListResultMap">
+        SELECT
+        <include refid="Dictionary_List_Column" />
+        FROM
+        dictionary
+        WHERE
+        dictType = #{dictType}
+        AND isEnabled = 1
+        AND isDelete = 0
+        ORDER BY
+        sortOrder ASC
+    </select>
+
+    <select id="getDictionaryForManage" parameterType="java.lang.Long" resultMap="DictionaryManageResultMap">
+        SELECT
+        <include refid="Dictionary_Manage_Column" />
+        FROM
+        dictionary
+        WHERE
+        dictionaryId = #{dictionaryId}
+        AND isDelete = 0
+    </select>
+
+</mapper>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.SettlementDetailMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <!-- 列表场景：基本结算信息展示 -->
+    <sql id="SettlementDetail_List_Column">
+        settlement_detailId,
+        settlementNumber,
+        delayNumber,
+        flightNumber,
+        flightDate,
+        serviceItem,
+        finalAmount
+    </sql>
+
+    <!-- 详情场景：完整结算数据（不含审计字段） -->
+    <sql id="SettlementDetail_Detail_Column">
+        settlement_detailId,
+        settlementNumber,
+        delayNumber,
+        flightNumber,
+        flightDate,
+        serviceItem,
+        personType,
+        quantity,
+        times,
+        unitPrice,
+        totalAmount,
+        taxAmount,
+        finalAmount
+    </sql>
+
+    <!-- 审计场景：含时间和删除状态 -->
+    <sql id="SettlementDetail_Audit_Column">
+        createTime,
+        updateTime,
+        isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="SettlementDetailListResultMap" type="com.airport.flightdelay.model.entity.SettlementDetail">
+        <id property="settlement_detailId" column="settlement_detailId" />
+        <result property="settlementNumber" column="settlementNumber" />
+        <result property="delayNumber" column="delayNumber" />
+        <result property="flightNumber" column="flightNumber" />
+        <result property="flightDate" column="flightDate" />
+        <result property="serviceItem" column="serviceItem" />
+        <result property="finalAmount" column="finalAmount" />
+    </resultMap>
+
+    <resultMap id="SettlementDetailResultMap" type="com.airport.flightdelay.model.entity.SettlementDetail" extends="SettlementDetailListResultMap">
+        <result property="personType" column="personType" />
+        <result property="quantity" column="quantity" />
+        <result property="times" column="times" />
+        <result property="unitPrice" column="unitPrice" />
+        <result property="totalAmount" column="totalAmount" />
+        <result property="taxAmount" column="taxAmount" />
+    </resultMap>
+
+    <resultMap id="SettlementDetailAuditResultMap" type="com.airport.flightdelay.model.entity.SettlementDetail" extends="SettlementDetailResultMap">
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <!-- 场景化查询示例 -->
+    <select id="listSettlementForFront" resultMap="SettlementDetailListResultMap">
+        SELECT
+        <include refid="SettlementDetail_List_Column" />
+        FROM
+        settlement_detail
+        WHERE
+        isDelete = 0
+        ORDER BY
+        flightDate DESC
+    </select>
+
+    <select id="getSettlementForDetail" parameterType="java.lang.Long" resultMap="SettlementDetailResultMap">
+        SELECT
+        <include refid="SettlementDetail_Detail_Column" />
+        FROM
+        settlement_detail
+        WHERE
+        settlement_detailId = #{settlement_detailId}
+        AND isDelete = 0
+    </select>
+
+    <select id="getSettlementForAudit" parameterType="java.lang.String" resultMap="SettlementDetailAuditResultMap">
+        SELECT
+        <include refid="SettlementDetail_Detail_Column" />,
+        <include refid="SettlementDetail_Audit_Column" />
+        FROM
+        settlement_detail
+        WHERE
+        settlementNumber = #{settlementNumber}
+        AND isDelete = 0
+    </select>
+
+</mapper>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.AirlineMapper">
+
+    <!-- 定义Airline表的基础结果映射：字段名→实体类属性名 -->
+<!--    1、场景化SQL字段片段（核心优化）-->
+<!--列表场景：前端展示必需字段（无敏感信息）-->
+    <sql id ="Airline_List_Column">
+        airlineid,
+        airlineCode,
+        airlineName
+    </sql>
+<!--    详细场景：结算等业务必需字段（非敏感）-->
+    <sql id="Airline_Detail_Column">
+        airlineid,
+        airlineCode,
+        airlineName,
+        economyMealPrice,
+        firstClassMealPrice,
+        crewMealPrice,
+        accommodationPrice,
+        transportPrice
+    </sql>
+<!--    敏感场景：仅后台管理员操作（含联系方式）-->
+    <sql id="Airline_Sensitive_Column">
+        ${Airline_Detail_Column},
+        contactPerson,
+        contactPhone,
+        contactEmail
+    </sql>
+
+<!--    审计场景：日志/追溯用（含创建时间、更新时间、删除状态）-->
+    <sql id="Airline_Audit_Column">
+        createTime,
+        updateTime,
+        isDelete
+    </sql>
+
+
+
+<!--    2、场景化resultMap（核心优化）-->
+<!--    列表场景映射-->
+    <resultMap id="AirlineListResultMap" type="com.airport.flightdelay.model.entity.Airline">
+        <id property="airlineid" column="airlineid" />
+        <result property="airlineCode" column="airlineCode" />
+        <result property="airlineName" column="airlineName" />
+    </resultMap>
+<!--    详细场景映射-->
+    <resultMap id="AirlineDetailResultMap" type="com.airport.flightdelay.model.entity.Airline">
+        <id property="airlineid" column="airlineid" />
+        <result property="airlineCode" column="airlineCode" />
+        <result property="airlineName" column="airlineName" />
+        <result property="economyMealPrice" column="economyMealPrice" />
+        <result property="firstClassMealPrice" column="firstClassMealPrice" />
+        <result property="crewMealPrice" column="crewMealPrice" />
+        <result property="accommodationPrice" column="accommodationPrice" />
+        <result property="transportPrice" column="transportPrice" />
+    </resultMap>
+<!--    敏感场景映射（继承详细映射，补充敏感字段）-->
+    <resultMap id="AirlineSensitiveResultMap" type="com.airport.flightdelay.model.entity.Airline" extends="AirlineDetailResultMap">
+        <result property="contactPerson" column="contactPerson" />
+        <result property="contactPhone" column="contactPhone" />
+        <result property="contactEmail" column="contactEmail" />
+    </resultMap>
+<!--    审计场景映射（继承详细映射，补充审计字段）-->
+    <resultMap id="AirlineAuditResultMap" type="com.airport.flightdelay.model.entity.Airline" extends="AirlineDetailResultMap">
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+
+
+    <!-- ########################### 3. 场景化查询示例（按需补充） ########################### -->
+    <!-- 前端列表查询 -->
+    <!-- Mapper接口方法：List<Airline> listAllEnabledAirlines(); -->
+    <select id="listAirlineForFront" resultMap="AirlineListResultMap">
+        SELECT
+        <include refid="Airline_List_Column" />
+        FROM
+        airline
+        WHERE
+        isDelete = 0
+        ORDER BY
+        airlineName ASC
+    </select>
+    <!-- 结算模块详情查询 -->
+    <select id="getAirlineForSettlement" parameterType="java.lang.String" resultMap="AirlineDetailResultMap">
+        SELECT
+        <include refid="Airline_Detail_Column" />
+        FROM
+        airline
+        WHERE
+        airlineid = #{airlineid}
+        AND isDelete = 0
+    </select>
+    <!-- 后台管理员编辑查询 -->
+    <select id="getAirlineForAdmin" parameterType="java.lang.String" resultMap="AirlineSensitiveResultMap">
+        SELECT
+        <include refid="Airline_Sensitive_Column" />,
+        <include refid="Airline_Audit_Column" />
+        FROM
+        airline
+        WHERE
+        airlineid = #{airlineid}
+        AND isDelete = 0
+    </select>
+
+
+</mapper>

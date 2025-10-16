@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.OperationLogMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <sql id="Log_List_Column">
+        operation_logId, userId, userAccount, userName, module, operation,
+        ipAddress, status, createTime
+    </sql>
+
+    <sql id="Log_Detail_Column">
+        ${Log_List_Column}, method, requestUrl, requestParams, executeTime
+    </sql>
+
+    <sql id="Log_Error_Column">
+        ${Log_Detail_Column}, errorMsg
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="OperationLogListResultMap" type="com.airport.flightdelay.model.entity.OperationLog">
+        <id property="operation_logId" column="operation_logId" />
+        <result property="userId" column="userId" />
+        <result property="userAccount" column="userAccount" />
+        <result property="userName" column="userName" />
+        <result property="module" column="module" />
+        <result property="operation" column="operation" />
+        <result property="ipAddress" column="ipAddress" />
+        <result property="status" column="status" />
+        <result property="createTime" column="createTime" />
+    </resultMap>
+
+    <resultMap id="OperationLogDetailResultMap" type="com.airport.flightdelay.model.entity.OperationLog"
+               extends="OperationLogListResultMap">
+        <result property="method" column="method" />
+        <result property="requestUrl" column="requestUrl" />
+        <result property="requestParams" column="requestParams" />
+        <result property="executeTime" column="executeTime" />
+    </resultMap>
+
+    <resultMap id="OperationLogErrorResultMap" type="com.airport.flightdelay.model.entity.OperationLog"
+               extends="OperationLogDetailResultMap">
+        <result property="errorMsg" column="errorMsg" />
+    </resultMap>
+
+    <!-- 场景化查询 -->
+    <select id="listOperationLogs" resultMap="OperationLogListResultMap">
+        SELECT <include refid="Log_List_Column" />
+        FROM operation_log
+        WHERE isDelete = 0
+        ORDER BY createTime DESC
+    </select>
+
+    <select id="getOperationLogDetail" parameterType="java.lang.Long" resultMap="OperationLogDetailResultMap">
+        SELECT <include refid="Log_Detail_Column" />
+        FROM operation_log
+        WHERE operation_logId = #{operation_logId}
+        AND isDelete = 0
+    </select>
+
+    <select id="getErrorOperationLog" parameterType="java.lang.Long" resultMap="OperationLogErrorResultMap">
+        SELECT <include refid="Log_Error_Column" />
+        FROM operation_log
+        WHERE operation_logId = #{operation_logId}
+        AND status = 0
+        AND isDelete = 0
+    </select>
+</mapper>

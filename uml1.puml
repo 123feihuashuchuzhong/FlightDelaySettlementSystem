@@ -1,0 +1,4324 @@
+@startuml
+class com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest {
+- String flightNumber
+- LocalDate flightDate
+- String airline
+- String delayReason
+- String serviceReason
+- String personType
+- String cabinType
+- String serviceItem
+- Integer personCount
+- Integer times
+- Integer roomCount
+- BigDecimal unitPrice
+- BigDecimal taxRate
+- String costId
+- String authNumber
+- String department
+- String hotel
+}
+note top of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest
+
+ * 延误数据新增请求DTO，用于接收前端新增延误数据的参数
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::flightNumber
+
+     * 航班号
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::flightDate
+
+     * 航班日期
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::airline
+
+     * 航空公司
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::delayReason
+
+     * 延误原因
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::serviceReason
+
+     * 服务原因
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::personType
+
+     * 人员类型
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::cabinType
+
+     * 舱位类型
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::serviceItem
+
+     * 服务项目
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::personCount
+
+     * 人数
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::times
+
+     * 次数
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::roomCount
+
+     * 房间数
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::unitPrice
+
+     * 单价
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::taxRate
+
+     * 税率
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::costId
+
+     * 成本ID
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::authNumber
+
+     * 审批编号
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::department
+
+     * 负责部门
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataAddRequest::hotel
+
+     * 合作酒店
+     
+end note
+
+interface com.airport.flightdelay.mapper.UserMapper {
+}
+note top of com.airport.flightdelay.mapper.UserMapper
+
+* @author ASUS
+* @description 针对表【user(用户表)】的数据库操作Mapper
+* @createDate 2025-09-16 15:00:17
+* @Entity com.airport.flightdelay.model.entity.User
+
+end note
+
+interface com.airport.flightdelay.mapper.FlightMapper {
+}
+note top of com.airport.flightdelay.mapper.FlightMapper
+
+* @author ASUS
+* @description 针对表【flight(航班信息表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:09:57
+* @Entity com.airport.flightdelay.model.entity.Flight
+
+end note
+
+class com.airport.flightdelay.constant.DictConstant {
++ {static} String DELAY_REASON
++ {static} String SERVICE_ITEM
++ {static} String PERSON_TYPE
++ {static} String CABIN_TYPE
++ {static} String REVIEW_STATUS
++ {static} String SETTLEMENT_STATUS
++ {static} String DEPARTMENT
++ {static} String HOTEL
+}
+note left of com.airport.flightdelay.constant.DictConstant::DELAY_REASON
+ 延误原因类型
+end note
+note right of com.airport.flightdelay.constant.DictConstant::SERVICE_ITEM
+ 服务项目类型
+end note
+note left of com.airport.flightdelay.constant.DictConstant::PERSON_TYPE
+ 人员类型
+end note
+note right of com.airport.flightdelay.constant.DictConstant::CABIN_TYPE
+ 舱位类型
+end note
+note left of com.airport.flightdelay.constant.DictConstant::REVIEW_STATUS
+ 审核状态
+end note
+note right of com.airport.flightdelay.constant.DictConstant::SETTLEMENT_STATUS
+ 结算状态
+end note
+note left of com.airport.flightdelay.constant.DictConstant::DEPARTMENT
+ 部门类型
+end note
+note right of com.airport.flightdelay.constant.DictConstant::HOTEL
+ 合作酒店
+end note
+
+class com.airport.flightdelay.constant.DictConstant$DelayReason {
++ {static} String WEATHER
++ {static} String AIRCRAFT
++ {static} String TRAFFIC
++ {static} String SECURITY
++ {static} String CREW
+}
+note top of com.airport.flightdelay.constant.DictConstant$DelayReason
+ 延误原因编码
+end note
+
+
+class com.airport.flightdelay.constant.DictConstant$ServiceItem {
++ {static} String MEAL
++ {static} String ACCOMMODATION
++ {static} String TRANSPORT
+}
+note top of com.airport.flightdelay.constant.DictConstant$ServiceItem
+ 服务项目编码
+end note
+
+
+class com.airport.flightdelay.constant.DictConstant$PersonType {
++ {static} String PASSENGER
++ {static} String CREW
+}
+note top of com.airport.flightdelay.constant.DictConstant$PersonType
+ 人员类型编码
+end note
+
+
+class com.airport.flightdelay.service.impl.DictionaryServiceImpl {
++ List<Dictionary> getDictByType(String)
++ String getDictValue(String,String)
++ Map<String,List<Dictionary>> getAllDictMap()
++ boolean toggleDictStatus(Long)
++ Dictionary getDictByTypeAndCode(String,String)
++ boolean updateDictSort(List<Long>,List<Integer>)
++ Map<String,String> getDictMapByType(String)
++ boolean existsDictTypeAndCode(String,String,Long)
++ boolean batchToggleDictStatus(List<Long>,Integer)
+}
+note top of com.airport.flightdelay.service.impl.DictionaryServiceImpl
+
+ * 字典表服务实现类
+ 
+end note
+
+note left of com.airport.flightdelay.service.impl.DictionaryServiceImpl::getDictByType(String)
+
+     * 根据字典类型获取字典项列表
+     * @param dictType 字典类型
+     * @return 字典项列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.DictionaryServiceImpl::getDictValue(String,String)
+
+     * 根据字典类型和编码获取字典值
+     * @param dictType 字典类型
+     * @param dictCode 字典编码
+     * @return 字典值
+     
+end note
+note left of com.airport.flightdelay.service.impl.DictionaryServiceImpl::getAllDictMap()
+
+     * 获取所有字典类型的映射
+     * @return 字典类型到字典项列表的映射
+     
+end note
+note right of com.airport.flightdelay.service.impl.DictionaryServiceImpl::toggleDictStatus(Long)
+
+     * 启用/禁用字典项
+     * @param id 字典项ID
+     * @return 是否操作成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.DictionaryServiceImpl::getDictByTypeAndCode(String,String)
+
+     * 根据字典类型和编码获取字典项
+     * @param dictType 字典类型
+     * @param dictCode 字典编码
+     * @return 字典项
+     
+end note
+note right of com.airport.flightdelay.service.impl.DictionaryServiceImpl::updateDictSort(List<Long>,List<Integer>)
+
+     * 批量更新字典项排序
+     * @param ids 字典项ID列表
+     * @param sortOrders 排序顺序列表
+     * @return 是否操作成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.DictionaryServiceImpl::getDictMapByType(String)
+
+     * 根据字典类型获取字典项映射（编码->值）
+     * @param dictType 字典类型
+     * @return 字典项映射（编码->值）
+     
+end note
+note right of com.airport.flightdelay.service.impl.DictionaryServiceImpl::existsDictTypeAndCode(String,String,Long)
+
+     * 检查字典类型和编码是否已存在
+     * @param dictType 字典类型
+     * @param dictCode 字典编码
+     * @param excludeId 排除的字典项ID（可选）
+     * @return 是否存在
+     
+end note
+note left of com.airport.flightdelay.service.impl.DictionaryServiceImpl::batchToggleDictStatus(List<Long>,Integer)
+
+     * 批量启用/禁用字典项
+     * @param ids 字典项ID列表
+     * @param status 状态值（0：禁用，1：启用）
+     * @return 是否操作成功
+     
+end note
+
+class com.airport.flightdelay.service.impl.SettlementServiceImpl {
++ Settlement getBySettlementNumber(String)
++ List<Settlement> getByAirline(String)
++ List<Settlement> getByStatus(String)
++ List<Settlement> getByDateRange(Date,Date)
++ Page<Settlement> getSettlementPage(Page<Settlement>)
++ Settlement createSettlement(Settlement)
++ boolean completeSettlement(Long,String)
++ boolean batchCompleteSettlement(List<Long>,String)
++ boolean updateAmount(Long,BigDecimal,BigDecimal,BigDecimal)
++ SettlementStatistics getSettlementStatistics(Date,Date)
++ Page<Settlement> searchSettlements(Page<Settlement>,String,String,String,Date,Date)
++ List<Settlement> getBySettlementDate(Date)
++ List<Settlement> getPendingSettlements()
++ boolean isSettlementNumberUnique(String,Long)
++ boolean recalculateAmount(Long)
+- void calculateFinalAmount(Settlement)
++ String generateSettlementNumber()
++ SettlementStatistics getStatisticsByAirline(String,Date,Date)
+- SettlementStatistics getStatisticsFromList(List<Settlement>)
+}
+note top of com.airport.flightdelay.service.impl.SettlementServiceImpl
+
+ * @author ASUS
+ * @description 针对表【settlement(结算记录表)】的数据库操作Service实现
+ * @createDate 2025-09-17 10:10:23
+ 
+end note
+
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::getBySettlementNumber(String)
+
+     * 根据结算单号获取结算记录
+     * @param settlementNumber 结算单号
+     * @return 结算记录
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::getByAirline(String)
+
+     * 根据航空公司获取结算记录列表
+     * @param airline 航空公司
+     * @return 结算记录列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::getByStatus(String)
+
+     * 根据状态获取结算记录列表
+     * @param status 状态
+     * @return 结算记录列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::getByDateRange(Date,Date)
+
+     * 根据日期范围获取结算记录列表
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 结算记录列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::getSettlementPage(Page<Settlement>)
+
+     * 获取结算记录分页列表
+     * @param page 分页参数
+     * @return 结算记录分页列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::createSettlement(Settlement)
+
+     * 创建结算记录
+     * @param settlement 结算记录
+     * @return 结算记录
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::completeSettlement(Long,String)
+
+     * 完成结算记录
+     * @param settlementId 结算记录ID
+     * @param completedBy 完成人
+     * @return 是否操作成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::batchCompleteSettlement(List<Long>,String)
+
+     * 批量完成结算记录
+     * @param settlementIds 结算记录ID列表
+     * @param completedBy 完成人
+     * @return 是否操作成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::updateAmount(Long,BigDecimal,BigDecimal,BigDecimal)
+
+     * 更新结算记录金额
+     * @param settlementId 结算记录ID
+     * @param totalAmount 总金额
+     * @param taxAmount 税费总额
+     * @param finalAmount 最终金额
+     * @return 是否操作成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::getSettlementStatistics(Date,Date)
+
+     * 获取结算记录统计信息
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 结算记录统计信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::searchSettlements(Page<Settlement>,String,String,String,Date,Date)
+
+     * 搜索结算记录
+     * @param page 分页参数
+     * @param settlementNumber 结算单号
+     * @param airline 航空公司
+     * @param status 状态
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 结算记录分页列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::getBySettlementDate(Date)
+
+     * 根据结算日期获取结算记录列表
+     * @param settlementDate 结算日期
+     * @return 结算记录列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::getPendingSettlements()
+
+     * 获取所有待处理的结算记录
+     * @return 待处理的结算记录列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::isSettlementNumberUnique(String,Long)
+
+     * 检查结算单号是否唯一
+     * @param settlementNumber 结算单号
+     * @param excludeId 排除的结算记录ID（可选）
+     * @return 是否唯一
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::recalculateAmount(Long)
+
+     * 重新计算结算记录的金额
+     * @param settlementId 结算记录ID
+     * @return 是否操作成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::calculateFinalAmount(Settlement)
+
+     * 计算最终金额：最终金额 = 总金额 - 税费总额
+     * @param settlement 结算记录
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::generateSettlementNumber()
+
+     * 生成结算单号（可根据实际业务规则调整）
+     * @return 结算单号
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementServiceImpl::getStatisticsByAirline(String,Date,Date)
+
+     * 获取指定航空公司的结算统计
+     * @param airline 航空公司
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 结算统计信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementServiceImpl::getStatisticsFromList(List<Settlement>)
+
+     * 从列表计算统计信息
+     * @param settlements 结算记录列表
+     * @return 结算统计信息
+     
+end note
+
+class com.airport.flightdelay.model.entity.OperationLog {
+- Long id
+- Long userId
+- String userAccount
+- String userName
+- String module
+- String operation
+- String method
+- String requestUrl
+- String requestParams
+- String ipAddress
+- Integer status
+- String errorMsg
+- Long executeTime
+- Date createTime
+}
+note top of com.airport.flightdelay.model.entity.OperationLog
+
+ * 操作日志表
+ * @TableName operation_log
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.OperationLog::id
+
+     * 日志ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::userId
+
+     * 用户ID
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::userAccount
+
+     * 用户账号
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::userName
+
+     * 用户姓名
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::module
+
+     * 操作模块
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::operation
+
+     * 操作类型
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::method
+
+     * 方法名称
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::requestUrl
+
+     * 请求URL
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::requestParams
+
+     * 请求参数
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::ipAddress
+
+     * IP地址
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::status
+
+     * 操作状态：0-失败，1-成功
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::errorMsg
+
+     * 错误信息
+     
+end note
+note left of com.airport.flightdelay.model.entity.OperationLog::executeTime
+
+     * 执行时间(毫秒)
+     
+end note
+note right of com.airport.flightdelay.model.entity.OperationLog::createTime
+
+     * 创建时间
+     
+end note
+
+class com.airport.flightdelay.controller.AirlineController {
+- AirlineService airlineService
++ BaseResponse<Airline> createAirline(Airline)
++ BaseResponse<Airline> getByAirlineCode(String)
++ BaseResponse<List<Airline>> getByAirlineName(String)
++ BaseResponse<Page<Airline>> getAirlinePage(long,long)
++ BaseResponse<Page<Airline>> searchAirlines(long,long,String,String,String)
++ BaseResponse<Boolean> updateAirlineInfo(Long,String,String,String)
++ BaseResponse<Boolean> updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
++ BaseResponse<AirlineService.AirlineStatistics> getStatistics()
++ BaseResponse<List<Airline>> getAllValidAirlines()
++ BaseResponse<Boolean> checkAirlineCodeUnique(String,Long)
++ BaseResponse<Boolean> importAirlines(List<Airline>)
++ BaseResponse<List<Airline>> exportAirlines()
++ BaseResponse<List<Airline>> getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+}
+note top of com.airport.flightdelay.controller.AirlineController
+
+ * 航空公司管理控制器
+ * 提供航空公司信息的CRUD、查询、统计、导入导出等RESTful接口
+ 
+end note
+
+note left of com.airport.flightdelay.controller.AirlineController::airlineService
+ 注入航空公司服务层对象，用于调用业务逻辑
+end note
+
+note left of com.airport.flightdelay.controller.AirlineController::createAirline(Airline)
+
+     * 创建新航空公司
+     * @param airline 航空公司信息（请求体），包含编码、名称、联系方式等
+     * @return 创建成功的航空公司完整信息
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::getByAirlineCode(String)
+
+     * 根据航空公司编码查询单个航空公司
+     * @param airlineCode 航空公司编码（路径参数），如 "CA"（中国国际航空）
+     * @return 匹配的航空公司信息，若不存在则返回null
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::getByAirlineName(String)
+
+     * 根据航空公司名称查询航空公司列表（支持模糊匹配）
+     * @param airlineName 航空公司名称（路径参数），如 "中国国际航空"
+     * @return 匹配的航空公司列表
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::getAirlinePage(long,long)
+
+     * 分页查询所有航空公司
+     * @param current 当前页码（默认1）
+     * @param size 每页条数（默认10）
+     * @return 分页后的航空公司列表
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::searchAirlines(long,long,String,String,String)
+
+     * 多条件搜索航空公司（分页）
+     * @param current 当前页码（默认1）
+     * @param size 每页条数（默认10）
+     * @param airlineCode 可选，航空公司编码（模糊匹配）
+     * @param airlineName 可选，航空公司名称（模糊匹配）
+     * @param contactPhone 可选，联系电话（模糊匹配）
+     * @return 分页后的搜索结果
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::updateAirlineInfo(Long,String,String,String)
+
+     * 更新航空公司联系信息
+     * @param airlineId 航空公司ID（路径参数）
+     * @param contactPerson 可选，联系人姓名
+     * @param contactPhone 可选，联系电话
+     * @param contactEmail 可选，联系邮箱
+     * @return true：更新成功；false：更新失败（如航空公司不存在）
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
+
+     * 更新航空公司价格标准
+     * @param airlineId 航空公司ID（路径参数）
+     * @param economyMealPrice 可选，经济舱餐食价格
+     * @param firstClassMealPrice 可选，头等舱餐食价格
+     * @param crewMealPrice 可选，机组餐食价格
+     * @param accommodationPrice 可选，住宿补贴价格
+     * @param transportPrice 可选，交通补贴价格
+     * @return true：更新成功；false：更新失败
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::getStatistics()
+
+     * 获取航空公司统计数据
+     * @return 包含航空公司数量、平均价格等统计信息的AirlineStatistics对象
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::getAllValidAirlines()
+
+     * 获取所有有效的航空公司（未被禁用/删除的）
+     * @return 有效航空公司列表
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::checkAirlineCodeUnique(String,Long)
+
+     * 检查航空公司编码是否唯一
+     * @param airlineCode 待检查的航空公司编码
+     * @param excludeId 可选，排除的航空公司ID（用于更新场景，避免与自身冲突）
+     * @return true：编码唯一；false：编码已存在
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::importAirlines(List<Airline>)
+
+     * 批量导入航空公司数据
+     * @param airlineList 航空公司列表（请求体）
+     * @return true：导入成功；false：导入失败（如数据校验异常）
+     
+end note
+note right of com.airport.flightdelay.controller.AirlineController::exportAirlines()
+
+     * 导出所有航空公司数据
+     * @return 完整的航空公司列表（用于Excel等文件导出）
+     
+end note
+note left of com.airport.flightdelay.controller.AirlineController::getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+
+     * 根据价格范围查询航空公司
+     * @param priceType 价格类型（如 "economyMealPrice" 经济舱餐食价格）
+     * @param minPrice 最低价格
+     * @param maxPrice 最高价格
+     * @return 价格在指定范围内的航空公司列表
+     
+end note
+
+enum com.airport.flightdelay.model.enums.UserRoleEnum {
++  USER
++  ADMIN
++  FINANCE
++  BUSINESS
+- String value
+- String text
+~ <<Create>> UserRoleEnum(String,String)
++ {static} UserRoleEnum getEnumByValue(String)
++ {static} UserRoleEnum getEnumByText(String)
++ {static} boolean isAdmin(UserRoleEnum)
++ {static} boolean canManageDelayData(UserRoleEnum)
++ {static} boolean canManageSettlement(UserRoleEnum)
+}
+
+note left of com.airport.flightdelay.model.enums.UserRoleEnum::isAdmin(UserRoleEnum)
+
+     * 判断是否为管理员角色
+     
+end note
+note right of com.airport.flightdelay.model.enums.UserRoleEnum::canManageDelayData(UserRoleEnum)
+
+     * 判断是否有权限管理延误数据
+     
+end note
+note left of com.airport.flightdelay.model.enums.UserRoleEnum::canManageSettlement(UserRoleEnum)
+
+     * 判断是否有权限进行结算操作
+     
+end note
+
+class com.airport.flightdelay.aop.AuthAspect {
+- UserService userService
++ Object doAuthCheck(ProceedingJoinPoint,AuthCheck)
+}
+
+
+class com.airport.flightdelay.constant.FlightConstant {
++ {static} String STATUS_SCHEDULED
++ {static} String STATUS_DELAYED
++ {static} String STATUS_DEPARTED
++ {static} String STATUS_ARRIVED
++ {static} String STATUS_CANCELLED
++ {static} String DELAY_WEATHER
++ {static} String DELAY_AIRCRAFT
++ {static} String DELAY_TRAFFIC
++ {static} String DELAY_SECURITY
++ {static} String DELAY_CREW
++ {static} String DELAY_AIRPORT
++ {static} String AIRLINE_CA
++ {static} String AIRLINE_MU
++ {static} String AIRLINE_CZ
++ {static} String AIRLINE_HU
++ {static} String AIRLINE_3U
++ {static} Integer NOT_DELETED
++ {static} Integer DELETED
+}
+note left of com.airport.flightdelay.constant.FlightConstant::STATUS_SCHEDULED
+ 航班状态
+end note
+note right of com.airport.flightdelay.constant.FlightConstant::DELAY_WEATHER
+ 延误原因
+end note
+note left of com.airport.flightdelay.constant.FlightConstant::AIRLINE_CA
+ 国航
+end note
+note right of com.airport.flightdelay.constant.FlightConstant::AIRLINE_MU
+ 东航
+end note
+note left of com.airport.flightdelay.constant.FlightConstant::AIRLINE_CZ
+ 南航
+end note
+note right of com.airport.flightdelay.constant.FlightConstant::AIRLINE_HU
+ 海航
+end note
+note left of com.airport.flightdelay.constant.FlightConstant::AIRLINE_3U
+ 川航
+end note
+note right of com.airport.flightdelay.constant.FlightConstant::NOT_DELETED
+ 删除状态
+end note
+
+class com.airport.flightdelay.controller.FlightController {
+- FlightService flightService
++ BaseResponse<Flight> getByFlightNumber(String)
++ BaseResponse<List<Flight>> getByAirline(String)
++ BaseResponse<List<Flight>> getByAirport(String)
++ BaseResponse<List<Flight>> getDelayedFlights()
++ BaseResponse<Page<Flight>> getFlightPage(long,long)
++ BaseResponse<FlightService.FlightStatistics> getTodayStatistics()
++ BaseResponse<Boolean> updateDelayStatus(Long,Integer,String,String)
++ BaseResponse<Boolean> updateActualTime(Long,Date)
++ BaseResponse<Page<Flight>> searchFlights(long,long,String,String,String,String,Date,Date)
++ BaseResponse<List<Flight>> getFlightsByDelayMinutes(Integer)
++ BaseResponse<List<Flight>> getByStatus(String)
++ BaseResponse<Boolean> batchUpdateStatus(List<Long>,String)
+}
+
+
+class com.airport.flightdelay.config.TransactionConfig {
++ PlatformTransactionManager transactionManager(DataSource)
++ TransactionTemplate transactionTemplate(PlatformTransactionManager)
+}
+
+class com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest {
+- Long id
+- Integer personCount
+- Integer times
+- Integer roomCount
+- BigDecimal unitPrice
+- BigDecimal taxRate
+- String costId
+- String authNumber
+- String remarks
+}
+note top of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest
+
+ * 延误数据更新请求DTO，用于接收前端更新延误数据的参数（仅支持待审核数据更新）
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::id
+
+     * 主键ID（必传，用于定位数据）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::personCount
+
+     * 人数（可选更新）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::times
+
+     * 次数（可选更新）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::roomCount
+
+     * 房间数（可选更新）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::unitPrice
+
+     * 单价（可选更新）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::taxRate
+
+     * 税率（可选更新）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::costId
+
+     * 成本ID（可选更新）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::authNumber
+
+     * 审批编号（可选更新）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataUpdateRequest::remarks
+
+     * 备注（可选更新）
+     
+end note
+
+class com.airport.flightdelay.service.impl.SettlementDetailServiceImpl {
++ List<SettlementDetail> getBySettlementNumber(String)
++ List<SettlementDetail> getByDelayNumber(String)
++ List<SettlementDetail> getByFlightNumber(String)
++ List<SettlementDetail> getByFlightDate(Date)
++ List<SettlementDetail> getByServiceItem(String)
++ List<SettlementDetail> getByPersonType(String)
++ Page<SettlementDetail> getSettlementDetailPage(Page<SettlementDetail>)
++ boolean batchUpdateSettlementDetails(List<SettlementDetail>)
++ boolean updateAmountInfo(Long,BigDecimal,Integer,Integer,BigDecimal)
++ SettlementStatistics getSettlementStatistics(Date,Date)
++ Page<SettlementDetail> searchSettlementDetails(Page<SettlementDetail>,String,String,String,Date,String,String)
++ boolean batchCreateSettlementDetails(List<SettlementDetail>)
++ Map<String,BigDecimal> getAmountSummaryByDelayNumber(String)
++ List<SettlementDetail> getByFlightNumberAndDate(String,Date)
++ BigDecimal calculateTotalAmount(BigDecimal,Integer,Integer)
++ BigDecimal calculateFinalAmount(BigDecimal,BigDecimal)
+- void validateSettlementDetail(SettlementDetail)
+- void recalculateAmounts(SettlementDetail)
++ boolean logicalDeleteSettlementDetail(Long)
++ Map<String,List<SettlementDetail>> getDetailsGroupByDelayNumber(List<String>)
+}
+note top of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl
+
+ * @author ASUS
+ * @description 针对表【settlement_detail(结算明细表)】的数据库操作Service实现
+ * @createDate 2025-09-17 10:10:40
+ 
+end note
+
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getBySettlementNumber(String)
+
+     * 根据结算单号获取结算明细列表
+     * @param settlementNumber 结算单号
+     * @return 结算明细列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByDelayNumber(String)
+
+     * 根据延误结算单号获取结算明细列表
+     * @param delayNumber 延误结算单号
+     * @return 结算明细列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByFlightNumber(String)
+
+     * 根据航班号获取结算明细列表
+     * @param flightNumber 航班号
+     * @return 结算明细列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByFlightDate(Date)
+
+     * 根据航班日期获取结算明细列表
+     * @param flightDate 航班日期
+     * @return 结算明细列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByServiceItem(String)
+
+     * 根据收费项目获取结算明细列表
+     * @param serviceItem 收费项目
+     * @return 结算明细列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByPersonType(String)
+
+     * 根据人员类别获取结算明细列表
+     * @param personType 人员类别
+     * @return 结算明细列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getSettlementDetailPage(Page<SettlementDetail>)
+
+     * 获取结算明细分页列表
+     * @param page 分页信息
+     * @return 结算明细分页列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::batchUpdateSettlementDetails(List<SettlementDetail>)
+
+     * 批量更新结算明细
+     * @param settlementDetails 结算明细列表
+     * @return 是否操作成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::updateAmountInfo(Long,BigDecimal,Integer,Integer,BigDecimal)
+
+     * 更新结算明细金额信息
+     * @param detailId 结算明细ID
+     * @param unitPrice 单价
+     * @param quantity 数量
+     * @param times 次数
+     * @param taxAmount 税费
+     * @return 是否操作成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getSettlementStatistics(Date,Date)
+
+     * 获取结算统计信息
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @return 结算统计信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::searchSettlementDetails(Page<SettlementDetail>,String,String,String,Date,String,String)
+
+     * 搜索结算明细列表
+     * @param page 分页信息
+     * @param settlementNumber 结算编号
+     * @param delayNumber 延误编号
+     * @param flightNumber 航班编号
+     * @param flightDate 航班日期
+     * @param serviceItem 收费项目
+     * @param personType 人员类别
+     * @return 结算明细分页列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::batchCreateSettlementDetails(List<SettlementDetail>)
+
+     * 批量创建结算明细
+     * @param settlementDetails 结算明细列表
+     * @return 是否操作成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getAmountSummaryByDelayNumber(String)
+
+     * 获取延误编号对应的金额统计
+     * @param delayNumber 延误编号
+     * @return 金额统计（包含总金额、总税费、最终金额）
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getByFlightNumberAndDate(String,Date)
+
+     * 根据航班号和航班日期获取结算明细列表
+     * @param flightNumber 航班号
+     * @param flightDate 航班日期
+     * @return 结算明细分页列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::calculateTotalAmount(BigDecimal,Integer,Integer)
+
+     * 计算总金额（单价 * 数量 * 次数）
+     * @param unitPrice 单价
+     * @param quantity 数量
+     * @param times 次数
+     * @return 总金额
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::calculateFinalAmount(BigDecimal,BigDecimal)
+
+     * 计算最终金额（总金额 + 税费）
+     * @param totalAmount 总金额
+     * @param taxAmount 税费
+     * @return 最终金额
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::validateSettlementDetail(SettlementDetail)
+
+     * 验证结算明细数据
+     * @param detail 结算明细
+     *
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::recalculateAmounts(SettlementDetail)
+
+     * 重新计算金额字段
+     * @param detail 结算明细
+     
+end note
+note left of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::logicalDeleteSettlementDetail(Long)
+
+     * 逻辑删除结算明细
+     * @param detailId 结算明细ID
+     * @return 是否删除成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.SettlementDetailServiceImpl::getDetailsGroupByDelayNumber(List<String>)
+
+     * 根据延误结算单号批量查询
+     * @param delayNumbers 延误结算单号列表
+     * @return 延误结算单号到结算明细列表的映射
+     
+end note
+
+class com.airport.flightdelay.model.dto.DelayData.DelayDataSettleRequest {
+- Long id
+- String settlementNumber
+- String settlementComments
+}
+note top of com.airport.flightdelay.model.dto.DelayData.DelayDataSettleRequest
+
+ * 延误数据结算请求DTO，用于接收前端结算延误数据的参数（仅支持已审核数据结算）
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataSettleRequest::id
+
+     * 主键ID（必传，用于定位数据）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataSettleRequest::settlementNumber
+
+     * 结算编号（系统或手动生成，可选）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataSettleRequest::settlementComments
+
+     * 结算备注（可选，如结算方式）
+     
+end note
+
+class com.airport.flightdelay.model.entity.Flight {
+- Long id
+- String flightNumber
+- String airline
+- String aircraftNumber
+- String aircraftType
+- String route
+- String segment
+- String airport
+- Date scheduledTime
+- Date actualTime
+- Integer delayMinutes
+- String delayReason
+- String status
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.Flight
+
+ * 航班信息表
+ * @TableName flight
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.Flight::id
+
+     * 航班ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::flightNumber
+
+     * 航班号
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::airline
+
+     * 航空公司
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::aircraftNumber
+
+     * 机号
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::aircraftType
+
+     * 机型
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::route
+
+     * 航线
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::segment
+
+     * 航段
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::airport
+
+     * 发生机场
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::scheduledTime
+
+     * 计划时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::actualTime
+
+     * 实际时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::delayMinutes
+
+     * 延误分钟数
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::delayReason
+
+     * 延误原因
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::status
+
+     * 航班状态
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::createTime
+
+     * 创建时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Flight::updateTime
+
+     * 更新时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.Flight::isDelete
+
+     * 是否删除
+     
+end note
+
+interface com.airport.flightdelay.mapper.SystemConfigMapper {
+}
+note top of com.airport.flightdelay.mapper.SystemConfigMapper
+
+* @author ASUS
+* @description 针对表【system_config(系统配置表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:10:53
+* @Entity com.airport.flightdelay.model.entity.SystemConfig
+
+end note
+
+class com.airport.flightdelay.service.impl.DelayDataServiceImpl {
+- UserService userService
++ Long addDelayData(DelayDataAddRequest,HttpServletRequest)
++ boolean updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
++ boolean reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
++ boolean settleDelayData(DelayDataSettleRequest,HttpServletRequest)
++ Page<DelayDataVO> queryDelayDataPage(DelayDataQueryRequest)
++ List<DelayDataVO> exportDelayData(DelayDataQueryRequest)
++ DelayDataVO getDelayDataById(Long)
++ boolean deleteDelayData(Long,HttpServletRequest)
++ Map<String,Object> getStatistics(LocalDate,LocalDate)
++ String generateDelayNumber()
++ boolean batchSettle(List<Long>,HttpServletRequest)
++ boolean batchReview(List<Long>,String,String,HttpServletRequest)
++ void validateDelayData(DelayDataAddRequest)
++ BigDecimal calculateTotalAmount(DelayDataAddRequest)
++ BigDecimal calculateTotalAmount(DelayData)
++ BigDecimal calculateTaxAmount(BigDecimal,BigDecimal)
++ DelayDataVO convertToVO(DelayData)
+}
+note top of com.airport.flightdelay.service.impl.DelayDataServiceImpl
+ 延误数据服务实现类
+end note
+
+
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::addDelayData(DelayDataAddRequest,HttpServletRequest)
+ 新增延误数据
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
+ 更新延误数据
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
+ 审核延误数据
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::settleDelayData(DelayDataSettleRequest,HttpServletRequest)
+ 结算延误数据
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::queryDelayDataPage(DelayDataQueryRequest)
+ 查询延误数据分页
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::exportDelayData(DelayDataQueryRequest)
+ 导出延误数据
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::getDelayDataById(Long)
+ 根据ID查询延误数据详情
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::deleteDelayData(Long,HttpServletRequest)
+ 删除延误数据
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::getStatistics(LocalDate,LocalDate)
+ 统计延误数据
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::generateDelayNumber()
+ 生成延误数据编号
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::batchSettle(List<Long>,HttpServletRequest)
+ 批量结算延误数据
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::batchReview(List<Long>,String,String,HttpServletRequest)
+ 批量审核延误数据
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::validateDelayData(DelayDataAddRequest)
+
+     * 校验延误数据新增请求参数
+     * @param addRequest 延误数据新增请求对象
+     
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::calculateTotalAmount(DelayDataAddRequest)
+
+     * 计算总金额（未含税）
+     
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::calculateTotalAmount(DelayData)
+
+     * 计算总金额（未含税）- 重载，用于更新操作
+     
+end note
+note right of com.airport.flightdelay.service.impl.DelayDataServiceImpl::calculateTaxAmount(BigDecimal,BigDecimal)
+
+     * 计算税额（总金额 * 税率）
+     
+end note
+note left of com.airport.flightdelay.service.impl.DelayDataServiceImpl::convertToVO(DelayData)
+
+     * 实体类转换为VO
+     
+end note
+
+class com.airport.flightdelay.model.dto.user.UserAddRequest {
+- String userName
+- String userAccount
+- String userAvatar
+- String userProfile
+- String userRole
+- {static} long serialVersionUID
+}
+note left of com.airport.flightdelay.model.dto.user.UserAddRequest::userName
+
+     * 用户昵称
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserAddRequest::userAccount
+
+     * 账号
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserAddRequest::userAvatar
+
+     * 用户头像
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserAddRequest::userProfile
+
+     * 用户简介
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserAddRequest::userRole
+
+     * 用户角色: user, admin
+     
+end note
+
+class com.airport.flightdelay.model.dto.user.UserVO {
+- Long id
+- String userAccount
+- String userName
+- String userAvatar
+- String userProfile
+- String userRole
+- Date createTime
+- {static} long serialVersionUID
+}
+note left of com.airport.flightdelay.model.dto.user.UserVO::id
+
+     * id
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserVO::userAccount
+
+     * 账号
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserVO::userName
+
+     * 用户昵称
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserVO::userAvatar
+
+     * 用户头像
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserVO::userProfile
+
+     * 用户简介
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserVO::userRole
+
+     * 用户角色：user/admin
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserVO::createTime
+
+     * 创建时间
+     
+end note
+
+class com.airport.flightdelay.controller.SettlementController {
+- SettlementService settlementService
++ BaseResponse<Settlement> createSettlement(Settlement)
++ BaseResponse<Settlement> getBySettlementNumber(String)
++ BaseResponse<List<Settlement>> getByAirline(String)
++ BaseResponse<List<Settlement>> getByStatus(String)
++ BaseResponse<List<Settlement>> getPendingSettlements()
++ BaseResponse<Boolean> completeSettlement(Long,String)
++ BaseResponse<Boolean> updateAmount(Long,BigDecimal,BigDecimal,BigDecimal)
++ BaseResponse<Page<Settlement>> getSettlementPage(long,long)
++ BaseResponse<SettlementService.SettlementStatistics> getStatistics(Date,Date)
++ BaseResponse<Page<Settlement>> searchSettlements(long,long,String,String,String,Date,Date)
++ BaseResponse<String> generateSettlementNumber()
++ BaseResponse<Boolean> recalculateAmount(Long)
++ BaseResponse<Boolean> batchCompleteSettlement(List<Long>,String)
++ BaseResponse<List<Settlement>> getBySettlementDate(Date)
++ BaseResponse<Boolean> checkSettlementNumberUnique(String,Long)
++ BaseResponse<SettlementService.SettlementStatistics> getStatisticsByAirline(String,Date,Date)
+}
+
+note left of com.airport.flightdelay.controller.SettlementController::generateSettlementNumber()
+ 修正后的方法 - 生成结算单号
+end note
+note right of com.airport.flightdelay.controller.SettlementController::recalculateAmount(Long)
+ 修正后的方法 - 重新计算金额
+end note
+note left of com.airport.flightdelay.controller.SettlementController::batchCompleteSettlement(List<Long>,String)
+ 新增方法 - 批量完成结算
+end note
+note right of com.airport.flightdelay.controller.SettlementController::getBySettlementDate(Date)
+ 新增方法 - 根据结算日期查询
+end note
+note left of com.airport.flightdelay.controller.SettlementController::checkSettlementNumberUnique(String,Long)
+ 新增方法 - 验证结算单号是否唯一
+end note
+note right of com.airport.flightdelay.controller.SettlementController::getStatisticsByAirline(String,Date,Date)
+ 新增方法 - 获取航空公司统计
+end note
+
+class com.airport.flightdelay.model.dto.user.UserLoginRequest {
+- {static} long serialVersionUID
+- String userAccount
+- String userPassword
+}
+note top of com.airport.flightdelay.model.dto.user.UserLoginRequest
+
+ * 用户登录请求
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.user.UserLoginRequest::userAccount
+
+     * 账号
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserLoginRequest::userPassword
+
+     * 密码
+     
+end note
+
+class com.airport.flightdelay.model.entity.Dictionary {
+- Long id
+- String dictType
+- String dictCode
+- String dictValue
+- Integer sortOrder
+- String description
+- Integer isEnabled
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.Dictionary
+
+ * 字典表
+ * @TableName dictionary
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.Dictionary::id
+
+     * 字典ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.Dictionary::dictType
+
+     * 字典类型
+     
+end note
+note left of com.airport.flightdelay.model.entity.Dictionary::dictCode
+
+     * 字典编码
+     
+end note
+note right of com.airport.flightdelay.model.entity.Dictionary::dictValue
+
+     * 字典值
+     
+end note
+note left of com.airport.flightdelay.model.entity.Dictionary::sortOrder
+
+     * 排序顺序
+     
+end note
+note right of com.airport.flightdelay.model.entity.Dictionary::description
+
+     * 描述
+     
+end note
+note left of com.airport.flightdelay.model.entity.Dictionary::isEnabled
+
+     * 是否启用
+     
+end note
+note right of com.airport.flightdelay.model.entity.Dictionary::createTime
+
+     * 创建时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Dictionary::updateTime
+
+     * 更新时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.Dictionary::isDelete
+
+     * 是否删除
+     
+end note
+
+class com.airport.flightdelay.model.entity.Settlement {
+- Long id
+- String settlementNumber
+- String airline
+- Date settlementDate
+- Date startDate
+- Date endDate
+- BigDecimal totalAmount
+- BigDecimal taxAmount
+- BigDecimal finalAmount
+- String status
+- String remarks
+- String createdBy
+- String completedBy
+- Date completeTime
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.Settlement
+
+ * 结算记录表
+ * @TableName settlement
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.Settlement::id
+
+     * 结算ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::settlementNumber
+
+     * 结算单号
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::airline
+
+     * 航空公司
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::settlementDate
+
+     * 结算日期
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::startDate
+
+     * 开始日期
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::endDate
+
+     * 结束日期
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::totalAmount
+
+     * 总金额
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::taxAmount
+
+     * 税费总额
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::finalAmount
+
+     * 最终金额
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::status
+
+     * 状态：PENDING/COMPLETED
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::remarks
+
+     * 备注
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::createdBy
+
+     * 创建人
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::completedBy
+
+     * 完成人
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::completeTime
+
+     * 完成时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::createTime
+
+     * 创建时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.Settlement::updateTime
+
+     * 更新时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Settlement::isDelete
+
+     * 是否删除
+     
+end note
+
+class com.airport.flightdelay.common.DeleteRequest {
+- Long id
+- {static} long serialVersionUID
+}
+
+class com.airport.flightdelay.model.vo.LoginUserVO {
+- Long id
+- String userAccount
+- String userName
+- String userAvatar
+- String userProfile
+- String userRole
+- Date createTime
+- Date updateTime
+- {static} long serialVersionUID
+}
+note top of com.airport.flightdelay.model.vo.LoginUserVO
+表示脱敏后的登录用户信息：
+end note
+
+note left of com.airport.flightdelay.model.vo.LoginUserVO::id
+
+     * 用户 id
+     
+end note
+note right of com.airport.flightdelay.model.vo.LoginUserVO::userAccount
+
+     * 账号
+     
+end note
+note left of com.airport.flightdelay.model.vo.LoginUserVO::userName
+
+     * 用户昵称
+     
+end note
+note right of com.airport.flightdelay.model.vo.LoginUserVO::userAvatar
+
+     * 用户头像
+     
+end note
+note left of com.airport.flightdelay.model.vo.LoginUserVO::userProfile
+
+     * 用户简介
+     
+end note
+note right of com.airport.flightdelay.model.vo.LoginUserVO::userRole
+
+     * 用户角色：user/admin
+     
+end note
+note left of com.airport.flightdelay.model.vo.LoginUserVO::createTime
+
+     * 创建时间
+     
+end note
+note right of com.airport.flightdelay.model.vo.LoginUserVO::updateTime
+
+     * 更新时间
+     
+end note
+
+interface com.airport.flightdelay.service.UserService {
+~ long userRegister(String,String,String)
+~ LoginUserVO userLogin(String,String,HttpServletRequest)
+~ User getLoginUser(HttpServletRequest)
+~ String getEncryptPassword(String)
+~ LoginUserVO getLoginUserVO(User)
+~ boolean userLogout(HttpServletRequest)
+~ UserVO getUserVO(User)
+~ List<UserVO> getUserVOList(List<User>)
+~ QueryWrapper<User> getQueryWrapper(UserQueryRequest)
+~ boolean isAdmin(User)
+~ boolean exchangeVip(User,String)
+}
+note top of com.airport.flightdelay.service.UserService
+
+* @author ASUS
+* @description 针对表【user(用户表)】的数据库操作Service
+* @createDate 2025-09-16 15:00:17
+
+end note
+
+note left of com.airport.flightdelay.service.UserService::userRegister(String,String,String)
+
+     * 用户注册
+     *
+     * @param userAccount   用户账户
+     * @param userPassword  用户密码
+     * @param checkPassword 校验密码
+     * @return 新用户 id
+     
+end note
+note right of com.airport.flightdelay.service.UserService::userLogin(String,String,HttpServletRequest)
+
+     * 用户登录
+     * @param userAccount  用户账户
+     * @param userPassword 用户密码
+     * @param request
+     * @return 脱敏后的用户信息
+     
+end note
+note left of com.airport.flightdelay.service.UserService::getLoginUser(HttpServletRequest)
+
+     * 获取当前登录用户
+     * @param request
+     * @return
+     
+end note
+note right of com.airport.flightdelay.service.UserService::getEncryptPassword(String)
+
+     * 加密密码
+     * @param userPassword
+     * @return
+     
+end note
+note left of com.airport.flightdelay.service.UserService::getLoginUserVO(User)
+
+     * 获取脱敏的已登录用户信息
+     * @return
+     
+end note
+note right of com.airport.flightdelay.service.UserService::userLogout(HttpServletRequest)
+
+     * 用户注销
+     * @param request
+     * @return
+     
+end note
+note left of com.airport.flightdelay.service.UserService::getUserVO(User)
+
+     * 获取用户脱敏信息
+     * @param user 脱敏前的信息
+     * @return 脱敏后的信息
+     
+end note
+note right of com.airport.flightdelay.service.UserService::getUserVOList(List<User>)
+
+     * 批量获取用户脱敏信息
+     * @param userList 脱敏前的信息
+     * @return 脱敏后的 List 列表
+     
+end note
+note left of com.airport.flightdelay.service.UserService::getQueryWrapper(UserQueryRequest)
+
+     * 获取查询条件
+     *
+     * @param userQueryRequest 查询条件
+     * @return 查询条件
+     
+end note
+note right of com.airport.flightdelay.service.UserService::isAdmin(User)
+是否为管理员
+     * @param user
+     * @return
+     
+end note
+
+interface com.airport.flightdelay.service.OperationLogService {
+}
+note top of com.airport.flightdelay.service.OperationLogService
+
+* @author ASUS
+* @description 针对表【operation_log(操作日志表)】的数据库操作Service
+* @createDate 2025-09-17 10:10:12
+
+end note
+
+class com.airport.flightdelay.exception.BusinessException {
+- int code
++ <<Create>> BusinessException(int,String)
++ <<Create>> BusinessException(com.airport.flightdelay.exception.ErrorCode)
++ <<Create>> BusinessException(ErrorCode,String)
+}
+note top of com.airport.flightdelay.exception.BusinessException
+
+ * 自定义业务异常类
+ * 继承自RuntimeException，用于包装业务逻辑中的异常情况
+ * 包含错误码和错误信息，方便在系统中传递和处理异常
+ 
+end note
+
+note left of com.airport.flightdelay.exception.BusinessException::code
+
+     * 错误码
+     * 用于标识具体的错误类型，对应ErrorCode枚举中的code值
+     
+end note
+
+note left of com.airport.flightdelay.exception.BusinessException::BusinessException(int,String)
+
+     * 构造方法：使用错误码和错误消息创建异常
+     * @param code 错误码
+     * @param message 错误消息
+     
+end note
+note right of com.airport.flightdelay.exception.BusinessException::BusinessException(com.airport.flightdelay.exception.ErrorCode)
+
+     * 构造方法：使用ErrorCode枚举创建异常
+     * @param errorCode 错误码枚举对象
+     
+end note
+note left of com.airport.flightdelay.exception.BusinessException::BusinessException(ErrorCode,String)
+
+     * 构造方法：使用ErrorCode枚举和自定义消息创建异常
+     * 允许覆盖ErrorCode中定义的默认消息
+     * @param errorCode 错误码枚举对象
+     * @param message 自定义错误消息
+     
+end note
+
+interface com.airport.flightdelay.service.SystemConfigService {
+}
+note top of com.airport.flightdelay.service.SystemConfigService
+
+* @author ASUS
+* @description 针对表【system_config(系统配置表)】的数据库操作Service
+* @createDate 2025-09-17 10:10:53
+
+end note
+
+interface com.airport.flightdelay.mapper.OperationLogMapper {
+}
+note top of com.airport.flightdelay.mapper.OperationLogMapper
+
+* @author ASUS
+* @description 针对表【operation_log(操作日志表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:10:12
+* @Entity com.airport.flightdelay.model.entity.OperationLog
+
+end note
+
+interface com.airport.flightdelay.service.SettlementService {
+~ Settlement getBySettlementNumber(String)
+~ List<Settlement> getByAirline(String)
+~ List<Settlement> getByStatus(String)
+~ List<Settlement> getByDateRange(Date,Date)
+~ Page<Settlement> getSettlementPage(Page<Settlement>)
+~ Settlement createSettlement(Settlement)
+~ boolean completeSettlement(Long,String)
+~ boolean batchCompleteSettlement(List<Long>,String)
+~ boolean updateAmount(Long,BigDecimal,BigDecimal,BigDecimal)
+~ SettlementStatistics getSettlementStatistics(Date,Date)
+~ Page<Settlement> searchSettlements(Page<Settlement>,String,String,String,Date,Date)
+~ List<Settlement> getBySettlementDate(Date)
+~ List<Settlement> getPendingSettlements()
+~ boolean isSettlementNumberUnique(String,Long)
+~ boolean recalculateAmount(Long)
+~ SettlementStatistics getStatisticsByAirline(String,Date,Date)
+~ String generateSettlementNumber()
+}
+note top of com.airport.flightdelay.service.SettlementService
+
+* @author ASUS
+* @description 针对表【settlement(结算记录表)】的数据库操作Service
+* @createDate 2025-09-17 10:10:23
+
+end note
+
+note left of com.airport.flightdelay.service.SettlementService::getBySettlementNumber(String)
+
+     * 根据结算单号查询
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::getByAirline(String)
+
+     * 根据航空公司查询结算记录
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::getByStatus(String)
+
+     * 根据状态查询结算记录
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::getByDateRange(Date,Date)
+
+     * 根据日期范围查询结算记录
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::getSettlementPage(Page<Settlement>)
+
+     * 分页查询结算记录
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::createSettlement(Settlement)
+
+     * 创建结算单
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::completeSettlement(Long,String)
+
+     * 完成结算
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::batchCompleteSettlement(List<Long>,String)
+
+     * 批量完成结算
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::updateAmount(Long,BigDecimal,BigDecimal,BigDecimal)
+
+     * 更新结算金额
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::getSettlementStatistics(Date,Date)
+
+     * 获取结算统计信息
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::searchSettlements(Page<Settlement>,String,String,String,Date,Date)
+
+     * 搜索结算记录
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::getBySettlementDate(Date)
+
+     * 根据结算日期查询
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::getPendingSettlements()
+
+     * 获取待结算的记录
+     
+end note
+note right of com.airport.flightdelay.service.SettlementService::isSettlementNumberUnique(String,Long)
+
+     * 验证结算单号是否唯一
+     
+end note
+note left of com.airport.flightdelay.service.SettlementService::recalculateAmount(Long)
+
+     * 重新计算结算金额
+     
+end note
+
+class com.airport.flightdelay.service.SettlementService$SettlementStatistics {
+- long totalCount
+- long pendingCount
+- long completedCount
+- BigDecimal totalAmount
+- BigDecimal totalTaxAmount
+- BigDecimal totalFinalAmount
++ long getTotalCount()
++ void setTotalCount(long)
++ long getPendingCount()
++ void setPendingCount(long)
++ long getCompletedCount()
++ void setCompletedCount(long)
++ BigDecimal getTotalAmount()
++ void setTotalAmount(BigDecimal)
++ BigDecimal getTotalTaxAmount()
++ void setTotalTaxAmount(BigDecimal)
++ BigDecimal getTotalFinalAmount()
++ void setTotalFinalAmount(BigDecimal)
+}
+note top of com.airport.flightdelay.service.SettlementService$SettlementStatistics
+ 结算统计类
+end note
+
+
+note left of com.airport.flightdelay.service.SettlementService$SettlementStatistics::getTotalCount()
+ getter和setter方法
+end note
+
+class com.airport.flightdelay.FlightDelayApplication {
++ {static} void main(String[])
+}
+
+interface com.airport.flightdelay.service.AirlineService {
+~ Airline getByAirlineCode(String)
+~ List<Airline> getByAirlineName(String)
+~ Page<Airline> getAirlinePage(Page<Airline>)
+~ Page<Airline> searchAirlines(Page<Airline>,String,String,String)
+~ Airline createAirline(Airline)
+~ boolean updateAirlineInfo(Long,String,String,String)
+~ boolean updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
+~ boolean batchUpdatePriceStandards(List<Long>,String,BigDecimal)
+~ boolean isAirlineCodeUnique(String,Long)
+~ List<Airline> getAllValidAirlines()
+~ List<Airline> getByContactInfo(String,String)
+~ AirlineStatistics getAirlineStatistics()
+~ boolean importAirlines(List<Airline>)
+~ List<Airline> exportAirlines()
+~ List<Airline> getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+}
+note top of com.airport.flightdelay.service.AirlineService
+
+ * @author ASUS
+ * @description 针对表【airline(航空公司表)】的数据库操作Service
+ * @createDate 2025-09-17 10:07:02
+ 
+end note
+
+note left of com.airport.flightdelay.service.AirlineService::getByAirlineCode(String)
+
+     * 根据航空公司代码查询
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::getByAirlineName(String)
+
+     * 根据航空公司名称查询
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::getAirlinePage(Page<Airline>)
+
+     * 分页查询航空公司列表
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::searchAirlines(Page<Airline>,String,String,String)
+
+     * 搜索航空公司
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::createAirline(Airline)
+
+     * 创建航空公司
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::updateAirlineInfo(Long,String,String,String)
+
+     * 更新航空公司信息
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
+
+     * 更新价格标准
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::batchUpdatePriceStandards(List<Long>,String,BigDecimal)
+
+     * 批量更新价格标准
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::isAirlineCodeUnique(String,Long)
+
+     * 验证航空公司代码是否唯一
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::getAllValidAirlines()
+
+     * 获取所有有效的航空公司
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::getByContactInfo(String,String)
+
+     * 根据联系人信息查询
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::getAirlineStatistics()
+
+     * 获取航空公司统计信息
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::importAirlines(List<Airline>)
+
+     * 导入航空公司数据
+     
+end note
+note right of com.airport.flightdelay.service.AirlineService::exportAirlines()
+
+     * 导出航空公司数据
+     
+end note
+note left of com.airport.flightdelay.service.AirlineService::getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+
+     * 根据价格范围查询航空公司
+     
+end note
+
+class com.airport.flightdelay.service.AirlineService$AirlineStatistics {
+- long totalCount
+- long activeCount
+- BigDecimal avgEconomyMealPrice
+- BigDecimal avgFirstClassMealPrice
+- BigDecimal avgCrewMealPrice
+- BigDecimal avgAccommodationPrice
+- BigDecimal avgTransportPrice
++ long getTotalCount()
++ void setTotalCount(long)
++ long getActiveCount()
++ void setActiveCount(long)
++ BigDecimal getAvgEconomyMealPrice()
++ void setAvgEconomyMealPrice(BigDecimal)
++ BigDecimal getAvgFirstClassMealPrice()
++ void setAvgFirstClassMealPrice(BigDecimal)
++ BigDecimal getAvgCrewMealPrice()
++ void setAvgCrewMealPrice(BigDecimal)
++ BigDecimal getAvgAccommodationPrice()
++ void setAvgAccommodationPrice(BigDecimal)
++ BigDecimal getAvgTransportPrice()
++ void setAvgTransportPrice(BigDecimal)
+}
+note top of com.airport.flightdelay.service.AirlineService$AirlineStatistics
+ 航空公司统计类
+end note
+
+
+note left of com.airport.flightdelay.service.AirlineService$AirlineStatistics::getTotalCount()
+ getter和setter方法
+end note
+
+class com.airport.flightdelay.common.ResultUtils {
++ {static} BaseResponse<T> success(T)
++ {static} BaseResponse<?> error(ErrorCode)
++ {static} BaseResponse<?> error(int,String)
++ {static} BaseResponse<?> error(ErrorCode,String)
+}
+note top of com.airport.flightdelay.common.ResultUtils
+ * 响应工具类 
+end note
+
+note left of com.airport.flightdelay.common.ResultUtils::success(T)
+   成功
+     * * @param data 数据
+     * @param <T>  数据类型
+     * @return 响应
+     * 
+end note
+note right of com.airport.flightdelay.common.ResultUtils::error(ErrorCode)
+     * 失败     *     *
+     * @param errorCode 错误码     *
+     * @return 响应     
+end note
+note left of com.airport.flightdelay.common.ResultUtils::error(int,String)
+ 失败
+     * @param code    错误码
+     * @param message 错误信息
+     * @return 响应     
+end note
+note right of com.airport.flightdelay.common.ResultUtils::error(ErrorCode,String)
+     * @return 响应     */
+end note
+
+interface com.airport.flightdelay.mapper.SettlementDetailMapper {
+}
+note top of com.airport.flightdelay.mapper.SettlementDetailMapper
+
+* @author ASUS
+* @description 针对表【settlement_detail(结算明细表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:10:40
+* @Entity com.airport.flightdelay.model.entity.SettlementDetail
+
+end note
+
+class com.airport.flightdelay.model.entity.DelayData {
+- Long id
+- String delayNumber
+- String flightNumber
+- Date flightDate
+- String airline
+- String delayReason
+- String serviceReason
+- String personType
+- String cabinType
+- String serviceItem
+- Integer personCount
+- Integer times
+- Integer roomCount
+- BigDecimal unitPrice
+- BigDecimal totalAmount
+- BigDecimal taxRate
+- BigDecimal taxAmount
+- BigDecimal finalAmount
+- String costId
+- String authNumber
+- String department
+- String hotel
+- String status
+- String settlementStatus
+- Date settlementTime
+- String createdBy
+- String reviewedBy
+- String settledBy
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.DelayData
+
+ * 延误数据表
+ * @TableName delay_data
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.DelayData::id
+
+     * 延误数据ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::delayNumber
+
+     * 延误结算单号
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::flightNumber
+
+     * 航班号
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::flightDate
+
+     * 航班日期
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::airline
+
+     * 航空公司
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::delayReason
+
+     * 延误原因
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::serviceReason
+
+     * 服务理由
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::personType
+
+     * 人员类别
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::cabinType
+
+     * 舱位选项
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::serviceItem
+
+     * 收费项目
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::personCount
+
+     * 人数
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::times
+
+     * 次数
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::roomCount
+
+     * 房间数量
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::unitPrice
+
+     * 单价
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::totalAmount
+
+     * 总金额
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::taxRate
+
+     * 税率
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::taxAmount
+
+     * 税费
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::finalAmount
+
+     * 最终金额
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::costId
+
+     * 费用ID号
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::authNumber
+
+     * 授权单号
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::department
+
+     * 部门选择
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::hotel
+
+     * 酒店选择
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::status
+
+     * 状态：PENDING/APPROVED/REJECTED
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::settlementStatus
+
+     * 结算状态：UNSETTLED/SETTLED
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::settlementTime
+
+     * 结算时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::createdBy
+
+     * 创建人
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::reviewedBy
+
+     * 审核人
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::settledBy
+
+     * 结算人
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::createTime
+
+     * 创建时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.DelayData::updateTime
+
+     * 更新时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.DelayData::isDelete
+
+     * 是否删除
+     
+end note
+
+class com.airport.flightdelay.service.impl.UserServiceImpl {
++ long userRegister(String,String,String)
++ LoginUserVO userLogin(String,String,HttpServletRequest)
++ User getLoginUser(HttpServletRequest)
++ LoginUserVO getLoginUserVO(User)
++ boolean userLogout(HttpServletRequest)
++ UserVO getUserVO(User)
++ List<UserVO> getUserVOList(List<User>)
++ QueryWrapper<User> getQueryWrapper(UserQueryRequest)
++ boolean isAdmin(User)
++ boolean exchangeVip(User,String)
++ String getEncryptPassword(String)
+}
+note left of com.airport.flightdelay.service.impl.UserServiceImpl::userRegister(String,String,String)
+
+     * 用户注册
+     *
+     * @param userAccount   用户账户>=4
+     * @param userPassword  用户密码>=8
+     * @param checkPassword 校验密码>=8
+     * @return 新用户 id
+     
+end note
+note right of com.airport.flightdelay.service.impl.UserServiceImpl::userLogin(String,String,HttpServletRequest)
+
+     * 用户登录
+     *
+     * @param userAccount  用户账户
+     * @param userPassword 用户密码
+     * @param request
+     * @return 脱敏后的用户信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.UserServiceImpl::getLoginUser(HttpServletRequest)
+
+     * 获取当前登录用户
+     *
+     * @param request
+     * @return
+     
+end note
+note right of com.airport.flightdelay.service.impl.UserServiceImpl::getLoginUserVO(User)
+ *获取脱敏类的用户信息
+     * @param user
+     * @return 脱敏后的用户信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.UserServiceImpl::userLogout(HttpServletRequest)
+    从 Session 中移除掉当‌前用户的登录态即可
+end note
+note right of com.airport.flightdelay.service.impl.UserServiceImpl::getUserVO(User)
+
+     * 获取用户脱敏信息
+     *
+     * @param user 脱敏前的信息
+     * @return 脱敏后的信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.UserServiceImpl::getUserVOList(List<User>)
+
+     * 批量获取用户脱敏信息
+     * @param userList 脱敏前的信息
+     * @return 脱敏后的 List 列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.UserServiceImpl::getQueryWrapper(UserQueryRequest)
+
+     * 获取查询条件
+     *
+     * @param userQueryRequest 查询条件
+     * @return 查询条件
+     
+end note
+note left of com.airport.flightdelay.service.impl.UserServiceImpl::isAdmin(User)
+
+     * 是否为管理员
+     * @param user
+     * @return
+     
+end note
+note right of com.airport.flightdelay.service.impl.UserServiceImpl::getEncryptPassword(String)
+
+     * 获取加密后的密码
+     *
+     * @param userPassword 用户密码
+     * @return 加密后的密码
+     
+end note
+
+class com.airport.flightdelay.service.impl.FlightServiceImpl {
++ Flight getByFlightNumber(String)
++ List<Flight> getByAirline(String)
++ List<Flight> getByAirport(String)
++ List<Flight> getDelayedFlights()
++ List<Flight> getFlightsByTimeRange(Date,Date)
++ Page<Flight> getFlightPage(Page<Flight>)
++ List<Flight> getByStatus(String)
++ boolean updateDelayStatus(Long,Integer,String,String)
++ boolean batchUpdateStatus(List<Long>,String)
++ FlightStatistics getTodayFlightStatistics()
++ Flight getByFlightNumberAndDate(String,Date)
++ List<Flight> getFlightsNeedDelayCheck(Date)
++ List<Flight> getFlightsByIds(List<Long>)
++ Page<Flight> searchFlights(Page<Flight>,String,String,String,String,Date,Date)
++ boolean updateActualTime(Long,Date)
++ List<Flight> getFlightsByDelayMinutes(Integer)
++ long countByStatus(String)
++ List<Flight> getRecentlyUpdatedFlights(int)
+}
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getByFlightNumber(String)
+
+     * 根据航班号获取航班信息
+     * @param flightNumber 航班号
+     * @return 航班信息
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getByAirline(String)
+
+     * 根据航空公司获取航班列表
+     * @param airline 航空公司
+     * @return 航班列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getByAirport(String)
+
+     * 根据机场获取航班列表
+     * @param airport 机场
+     * @return 航班列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getDelayedFlights()
+
+     * 获取延误航班列表
+     * @return 延误航班列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getFlightsByTimeRange(Date,Date)
+
+     * 根据时间范围获取航班列表
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 航班列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getFlightPage(Page<Flight>)
+
+     * 获取航班分页列表
+     * @param page 分页信息
+     * @return 航班分页列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getByStatus(String)
+
+     * 根据航班状态获取航班列表
+     * @param status 航班状态
+     * @return 航班列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::updateDelayStatus(Long,Integer,String,String)
+
+     * 更新航班延误状态
+     * @param flightId 航班ID
+     * @param delayMinutes 延误分钟数
+     * @param delayReason 延误原因
+     * @param status 航班状态
+     * @return 是否更新成功
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::batchUpdateStatus(List<Long>,String)
+
+     * 批量更新航班状态
+     * @param flightIds 航班ID列表
+     * @param status 航班状态
+     * @return 是否更新成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getTodayFlightStatistics()
+
+     * 获取今日航班统计信息
+     * @return 今日航班统计信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getByFlightNumberAndDate(String,Date)
+
+     * 根据航班号和日期获取航班信息
+     * @param flightNumber 航班号
+     * @param flightDate 航班日期
+     * @return 航班信息
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getFlightsNeedDelayCheck(Date)
+
+     * 获取需要检查延误的航班列表
+     * @param currentTime 当前时间
+     * @return 需要检查延误的航班列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::getFlightsByIds(List<Long>)
+
+     * 根据航班ID列表获取航班列表
+     * @param flightIds 航班ID列表
+     * @return 航班列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::searchFlights(Page<Flight>,String,String,String,String,Date,Date)
+
+     * 搜索航班
+     * @param page 分页信息
+     * @param flightNumber 航班号
+     * @param airline 航空公司
+     * @param airport 发生机场
+     * @param route 航线
+     * @param startTime 计划时间开始
+     * @param endTime 计划时间结束
+     * @return 航班列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::updateActualTime(Long,Date)
+
+     * 更新航班的实际到达时间
+     * @param flightId 航班ID
+     * @param actualTime 实际到达时间
+     * @return 是否更新成功
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getFlightsByDelayMinutes(Integer)
+
+     * 根据延误分钟数获取延误航班列表
+     * @param minDelayMinutes 延误分钟数
+     * @return 延误航班列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.FlightServiceImpl::countByStatus(String)
+
+     * 根据状态统计航班数量
+     * @param status 航班状态
+     * @return 航班数量
+     
+end note
+note right of com.airport.flightdelay.service.impl.FlightServiceImpl::getRecentlyUpdatedFlights(int)
+
+     * 获取最近更新的航班
+     * @param hours 最近更新时间范围（小时）
+     * @return 最近更新的航班列表
+     
+end note
+
+class com.airport.flightdelay.constant.SettlementConstant {
++ {static} String STATUS_PENDING
++ {static} String STATUS_COMPLETED
++ {static} Integer NOT_DELETED
++ {static} Integer DELETED
++ {static} int AMOUNT_SCALE
++ {static} int TAX_RATE_SCALE
++ {static} String DEFAULT_REMARKS
++ {static} String SETTLEMENT_NUMBER_PREFIX
++ {static} String CYCLE_DAILY
++ {static} String CYCLE_WEEKLY
++ {static} String CYCLE_MONTHLY
++ {static} String CYCLE_QUARTERLY
++ {static} String CYCLE_YEARLY
+}
+note left of com.airport.flightdelay.constant.SettlementConstant::STATUS_PENDING
+ 结算状态
+end note
+note right of com.airport.flightdelay.constant.SettlementConstant::NOT_DELETED
+ 删除状态
+end note
+note left of com.airport.flightdelay.constant.SettlementConstant::AMOUNT_SCALE
+ 金额精度
+end note
+note right of com.airport.flightdelay.constant.SettlementConstant::DEFAULT_REMARKS
+ 默认备注
+end note
+note left of com.airport.flightdelay.constant.SettlementConstant::SETTLEMENT_NUMBER_PREFIX
+ 结算单号前缀
+end note
+note right of com.airport.flightdelay.constant.SettlementConstant::CYCLE_DAILY
+ 结算周期类型
+end note
+
+class com.airport.flightdelay.utils.SpringContextHolder {
+- {static} ApplicationContext applicationContext
++ void setApplicationContext(ApplicationContext)
++ {static} ApplicationContext getApplicationContext()
++ {static} T getBean(Class<T>)
++ {static} T getBean(String,Class<T>)
+}
+
+
+interface com.airport.flightdelay.mapper.DictionaryMapper {
+}
+note top of com.airport.flightdelay.mapper.DictionaryMapper
+
+* @author ASUS
+* @description 针对表【dictionary(字典表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:07:36
+* @Entity com.airport.flightdelay.model.entity.Dictionary
+
+end note
+
+class com.airport.flightdelay.constant.AirlineConstant {
++ {static} Integer NOT_DELETED
++ {static} Integer DELETED
++ {static} String PRICE_TYPE_ECONOMY_MEAL
++ {static} String PRICE_TYPE_FIRST_CLASS_MEAL
++ {static} String PRICE_TYPE_CREW_MEAL
++ {static} String PRICE_TYPE_ACCOMMODATION
++ {static} String PRICE_TYPE_TRANSPORT
++ {static} BigDecimal DEFAULT_ECONOMY_MEAL_PRICE
++ {static} BigDecimal DEFAULT_FIRST_CLASS_MEAL_PRICE
++ {static} BigDecimal DEFAULT_CREW_MEAL_PRICE
++ {static} BigDecimal DEFAULT_ACCOMMODATION_PRICE
++ {static} BigDecimal DEFAULT_TRANSPORT_PRICE
++ {static} String[] COMMON_AIRLINE_CODES
++ {static} int PRICE_SCALE
+}
+note left of com.airport.flightdelay.constant.AirlineConstant::NOT_DELETED
+ 删除状态
+end note
+note right of com.airport.flightdelay.constant.AirlineConstant::PRICE_TYPE_ECONOMY_MEAL
+ 价格类型
+end note
+note left of com.airport.flightdelay.constant.AirlineConstant::DEFAULT_ECONOMY_MEAL_PRICE
+ 默认价格
+end note
+note right of com.airport.flightdelay.constant.AirlineConstant::COMMON_AIRLINE_CODES
+ 航空公司代码前缀
+end note
+note left of com.airport.flightdelay.constant.AirlineConstant::PRICE_SCALE
+ 金额精度
+end note
+
+class com.airport.flightdelay.utils.JwtUtils {
+- {static} String SECRET_KEY
+- {static} long EXPIRATION_TIME
++ {static} String generateToken(Long,String,String)
++ {static} Claims parseToken(String)
++ {static} Long getUserIdFromToken(String)
++ {static} String getUserAccountFromToken(String)
++ {static} String getUserRoleFromToken(String)
++ {static} boolean validateToken(String)
++ {static} String getTokenFromRequest(HttpServletRequest)
+}
+note left of com.airport.flightdelay.utils.JwtUtils::EXPIRATION_TIME
+ 24小时
+end note
+
+
+class com.airport.flightdelay.service.impl.SystemConfigServiceImpl {
+}
+note top of com.airport.flightdelay.service.impl.SystemConfigServiceImpl
+
+* @author ASUS
+* @description 针对表【system_config(系统配置表)】的数据库操作Service实现
+* @createDate 2025-09-17 10:10:53
+
+end note
+
+class com.airport.flightdelay.controller.DelayDataController {
+- DelayDataService delayDataService
++ BaseResponse<Long> addDelayData(DelayDataAddRequest,HttpServletRequest)
++ BaseResponse<Boolean> updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
++ BaseResponse<Boolean> reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
++ BaseResponse<Boolean> settleDelayData(DelayDataSettleRequest,HttpServletRequest)
++ BaseResponse<Page<DelayDataVO>> queryDelayDataPage(DelayDataQueryRequest)
++ BaseResponse<List<DelayDataVO>> exportDelayData(DelayDataQueryRequest)
++ BaseResponse<DelayDataVO> getDelayDataById(Long)
++ BaseResponse<Boolean> deleteDelayData(Long,HttpServletRequest)
++ BaseResponse<Map<String,Object>> getStatistics(LocalDate,LocalDate)
++ BaseResponse<Boolean> batchSettle(List<Long>,HttpServletRequest)
++ BaseResponse<Boolean> batchReview(List<Long>,String,String,HttpServletRequest)
+}
+
+note left of com.airport.flightdelay.controller.DelayDataController::addDelayData(DelayDataAddRequest,HttpServletRequest)
+
+     * 新增延误数据
+     
+end note
+note right of com.airport.flightdelay.controller.DelayDataController::updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
+
+     * 更新延误数据
+     
+end note
+note left of com.airport.flightdelay.controller.DelayDataController::reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
+
+     * 审核延误数据
+     
+end note
+note right of com.airport.flightdelay.controller.DelayDataController::settleDelayData(DelayDataSettleRequest,HttpServletRequest)
+
+     * 结算延误数据
+     
+end note
+note left of com.airport.flightdelay.controller.DelayDataController::queryDelayDataPage(DelayDataQueryRequest)
+
+     * 分页查询延误数据
+     
+end note
+note right of com.airport.flightdelay.controller.DelayDataController::exportDelayData(DelayDataQueryRequest)
+
+     * 导出延误数据
+     
+end note
+note left of com.airport.flightdelay.controller.DelayDataController::getDelayDataById(Long)
+
+     * 根据ID查询延误数据
+     
+end note
+note right of com.airport.flightdelay.controller.DelayDataController::deleteDelayData(Long,HttpServletRequest)
+
+     * 根据ID删除延误数据
+     
+end note
+note left of com.airport.flightdelay.controller.DelayDataController::getStatistics(LocalDate,LocalDate)
+
+     * 获取统计信息
+     
+end note
+note right of com.airport.flightdelay.controller.DelayDataController::batchSettle(List<Long>,HttpServletRequest)
+
+     * 批量结算延误数据
+     
+end note
+note left of com.airport.flightdelay.controller.DelayDataController::batchReview(List<Long>,String,String,HttpServletRequest)
+
+     * 批量审核延误数据
+     
+end note
+
+class com.airport.flightdelay.controller.UserController {
+- UserService userService
++ BaseResponse<Long> userRegister(UserRegisterRequest)
++ BaseResponse<LoginUserVO> userLogin(UserLoginRequest,HttpServletRequest)
++ BaseResponse<LoginUserVO> getLoginUser(HttpServletRequest)
++ BaseResponse<Boolean> userLogout(HttpServletRequest)
++ BaseResponse<Long> addUser(UserAddRequest)
++ BaseResponse<User> getUserById(long)
++ BaseResponse<UserVO> getUserVOById(long)
++ BaseResponse<Boolean> deleteUser(DeleteRequest)
++ BaseResponse<Boolean> updateUser(UserUpdateRequest)
++ BaseResponse<Page<UserVO>> listUserVOByPage(UserQueryRequest)
+}
+
+note left of com.airport.flightdelay.controller.UserController::userRegister(UserRegisterRequest)
+
+     * 用户注册
+     
+end note
+note right of com.airport.flightdelay.controller.UserController::userLogin(UserLoginRequest,HttpServletRequest)
+
+     * 用户登录
+     
+end note
+note left of com.airport.flightdelay.controller.UserController::getLoginUser(HttpServletRequest)
+
+     * 获取当前登录用户
+     
+end note
+note right of com.airport.flightdelay.controller.UserController::userLogout(HttpServletRequest)
+
+     * 用户注销
+     
+end note
+note left of com.airport.flightdelay.controller.UserController::addUser(UserAddRequest)
+
+     * 创建用户
+     
+end note
+note right of com.airport.flightdelay.controller.UserController::getUserById(long)
+
+     * 根据 id 获取用户（仅管理员）
+     
+end note
+note left of com.airport.flightdelay.controller.UserController::getUserVOById(long)
+
+     * 根据 id 获取包装类
+     
+end note
+note right of com.airport.flightdelay.controller.UserController::deleteUser(DeleteRequest)
+
+     * 删除用户
+     
+end note
+note left of com.airport.flightdelay.controller.UserController::updateUser(UserUpdateRequest)
+
+     * 更新用户
+     
+end note
+note right of com.airport.flightdelay.controller.UserController::listUserVOByPage(UserQueryRequest)
+
+     * 分页获取用户封装列表（仅管理员）
+     *
+     * @param userQueryRequest 查询请求参数
+     
+end note
+
+class com.airport.flightdelay.model.entity.Airline {
+- Long id
+- String airlineCode
+- String airlineName
+- String contactPerson
+- String contactPhone
+- String contactEmail
+- BigDecimal economyMealPrice
+- BigDecimal firstClassMealPrice
+- BigDecimal crewMealPrice
+- BigDecimal accommodationPrice
+- BigDecimal transportPrice
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.Airline
+
+ * 航空公司表
+ * @TableName airline
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.Airline::id
+
+     * 航空公司ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::airlineCode
+
+     * 航空公司代码
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::airlineName
+
+     * 航空公司名称
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::contactPerson
+
+     * 联系人
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::contactPhone
+
+     * 联系电话
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::contactEmail
+
+     * 联系邮箱
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::economyMealPrice
+
+     * 经济舱餐食标准价格
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::firstClassMealPrice
+
+     * 头等舱餐食标准价格
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::crewMealPrice
+
+     * 机组餐食标准价格
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::accommodationPrice
+
+     * 住宿标准价格
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::transportPrice
+
+     * 交通标准价格
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::createTime
+
+     * 创建时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.Airline::updateTime
+
+     * 更新时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.Airline::isDelete
+
+     * 是否删除
+     
+end note
+
+class com.airport.flightdelay.config.MyBatisPlusConfig {
++ MybatisPlusInterceptor mybatisPlusInterceptor()
+}
+
+class com.airport.flightdelay.controller.DictionaryController {
+- DictionaryService dictionaryService
++ BaseResponse<List<Dictionary>> getDictByType(String)
++ BaseResponse<String> getDictValue(String,String)
++ BaseResponse<Map<String,List<Dictionary>>> getAllDict()
++ BaseResponse<Boolean> toggleDictStatus(Long)
++ BaseResponse<Dictionary> getDictItem(String,String)
+}
+
+
+interface com.airport.flightdelay.service.FlightService {
+~ Flight getByFlightNumber(String)
+~ List<Flight> getByAirline(String)
+~ List<Flight> getByAirport(String)
+~ List<Flight> getDelayedFlights()
+~ List<Flight> getFlightsByTimeRange(Date,Date)
+~ Page<Flight> getFlightPage(Page<Flight>)
+~ List<Flight> getByStatus(String)
+~ boolean updateDelayStatus(Long,Integer,String,String)
+~ boolean batchUpdateStatus(List<Long>,String)
+~ FlightStatistics getTodayFlightStatistics()
+~ Flight getByFlightNumberAndDate(String,Date)
+~ List<Flight> getFlightsNeedDelayCheck(Date)
+~ List<Flight> getFlightsByIds(List<Long>)
+~ Page<Flight> searchFlights(Page<Flight>,String,String,String,String,Date,Date)
+~ boolean updateActualTime(Long,Date)
+~ List<Flight> getFlightsByDelayMinutes(Integer)
+}
+note top of com.airport.flightdelay.service.FlightService
+
+ * @author ASUS
+ * @description 针对表【flight(航班信息表)】的数据库操作Service
+ * @createDate 2025-09-17 10:09:57
+ 
+end note
+
+note left of com.airport.flightdelay.service.FlightService::getByFlightNumber(String)
+
+     * 根据航班号查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getByAirline(String)
+
+     * 根据航空公司查询航班列表
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::getByAirport(String)
+
+     * 根据机场查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getDelayedFlights()
+
+     * 查询延误航班
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::getFlightsByTimeRange(Date,Date)
+
+     * 根据时间范围查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getFlightPage(Page<Flight>)
+
+     * 分页查询航班信息
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::getByStatus(String)
+
+     * 根据状态查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::updateDelayStatus(Long,Integer,String,String)
+
+     * 更新航班延误状态
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::batchUpdateStatus(List<Long>,String)
+
+     * 批量更新航班状态
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getTodayFlightStatistics()
+
+     * 获取今日航班统计
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::getByFlightNumberAndDate(String,Date)
+
+     * 根据航班号和日期查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getFlightsNeedDelayCheck(Date)
+
+     * 查询需要检查延误的航班
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::getFlightsByIds(List<Long>)
+
+     * 根据航班ID列表查询航班
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::searchFlights(Page<Flight>,String,String,String,String,Date,Date)
+
+     * 搜索航班（综合条件查询）
+     
+end note
+note left of com.airport.flightdelay.service.FlightService::updateActualTime(Long,Date)
+
+     * 更新航班实际时间
+     
+end note
+note right of com.airport.flightdelay.service.FlightService::getFlightsByDelayMinutes(Integer)
+
+     * 根据延误分钟数查询航班
+     
+end note
+
+class com.airport.flightdelay.service.FlightService$FlightStatistics {
+- long totalFlights
+- long delayedFlights
+- long cancelledFlights
+- long onTimeFlights
+- long departedFlights
+- long arrivedFlights
++ long getTotalFlights()
++ void setTotalFlights(long)
++ long getDelayedFlights()
++ void setDelayedFlights(long)
++ long getCancelledFlights()
++ void setCancelledFlights(long)
++ long getOnTimeFlights()
++ void setOnTimeFlights(long)
++ long getDepartedFlights()
++ void setDepartedFlights(long)
++ long getArrivedFlights()
++ void setArrivedFlights(long)
+}
+note top of com.airport.flightdelay.service.FlightService$FlightStatistics
+ 内部统计类
+end note
+
+
+note left of com.airport.flightdelay.service.FlightService$FlightStatistics::getTotalFlights()
+ getter和setter方法
+end note
+
+class com.airport.flightdelay.exception.GlobalExceptionHandler {
++ BaseResponse<?> businessException(BusinessException)
++ BaseResponse<?> runtimeExceptionHandler(RuntimeException)
+}
+note top of com.airport.flightdelay.exception.GlobalExceptionHandler
+ * 全局异常处理器
+ * 为了防止意料之外的异常，利用AOP 切面全局对业务异常和 RuntimeException 进行捕获：
+ * 
+end note
+
+
+interface com.airport.flightdelay.service.DelayDataService {
+~ Long addDelayData(DelayDataAddRequest,HttpServletRequest)
+~ boolean updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
+~ boolean reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
+~ boolean settleDelayData(DelayDataSettleRequest,HttpServletRequest)
+~ Page<DelayDataVO> queryDelayDataPage(DelayDataQueryRequest)
+~ List<DelayDataVO> exportDelayData(DelayDataQueryRequest)
+~ DelayDataVO getDelayDataById(Long)
+~ boolean deleteDelayData(Long,HttpServletRequest)
+~ Map<String,Object> getStatistics(LocalDate,LocalDate)
+~ String generateDelayNumber()
+~ boolean batchSettle(List<Long>,HttpServletRequest)
+~ boolean batchReview(List<Long>,String,String,HttpServletRequest)
+}
+note left of com.airport.flightdelay.service.DelayDataService::addDelayData(DelayDataAddRequest,HttpServletRequest)
+
+     * 新增延误数据
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::updateDelayData(DelayDataUpdateRequest,HttpServletRequest)
+
+     * 更新延误数据
+     
+end note
+note left of com.airport.flightdelay.service.DelayDataService::reviewDelayData(DelayDataReviewRequest,HttpServletRequest)
+
+     * 审核延误数据
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::settleDelayData(DelayDataSettleRequest,HttpServletRequest)
+
+     * 结算延误数据
+     
+end note
+note left of com.airport.flightdelay.service.DelayDataService::queryDelayDataPage(DelayDataQueryRequest)
+
+     * 分页查询延误数据
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::exportDelayData(DelayDataQueryRequest)
+
+     * 导出延误数据
+     
+end note
+note left of com.airport.flightdelay.service.DelayDataService::getDelayDataById(Long)
+
+     * 根据ID获取延误数据详情
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::deleteDelayData(Long,HttpServletRequest)
+
+     * 删除延误数据
+     
+end note
+note left of com.airport.flightdelay.service.DelayDataService::getStatistics(LocalDate,LocalDate)
+
+     * 获取统计信息
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::generateDelayNumber()
+
+     * 生成延误编号
+     
+end note
+note left of com.airport.flightdelay.service.DelayDataService::batchSettle(List<Long>,HttpServletRequest)
+
+     * 批量结算
+     
+end note
+note right of com.airport.flightdelay.service.DelayDataService::batchReview(List<Long>,String,String,HttpServletRequest)
+
+     * 批量审核
+     
+end note
+
+class com.airport.flightdelay.common.BaseResponse {
+- int code
+- String message
+- T data
++ <<Create>> BaseResponse(int,T,String)
++ <<Create>> BaseResponse(int,T)
++ <<Create>> BaseResponse(ErrorCode)
+}
+note top of com.airport.flightdelay.common.BaseResponse
+全局响应封装
+end note
+
+
+
+class com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest {
+- Long id
+- String delayNumber
+- String flightNumber
+- LocalDate flightDateStart
+- LocalDate flightDateEnd
+- String airline
+- String personType
+- String serviceItem
+- String department
+- String status
+- String settlementStatus
+- String sortField
+- String sortOrder
+- long current
+- long pageSize
+}
+note top of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest
+
+ * 延误数据查询请求DTO，用于接收前端查询延误数据的参数（支持分页、条件筛选、排序）
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::id
+
+     * 主键ID（精确查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::delayNumber
+
+     * 延误编号（模糊查询）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::flightNumber
+
+     * 航班号（模糊查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::flightDateStart
+
+     * 航班日期起始（范围查询）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::flightDateEnd
+
+     * 航班日期结束（范围查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::airline
+
+     * 航空公司（精确查询）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::personType
+
+     * 人员类型（精确查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::serviceItem
+
+     * 服务项目（精确查询）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::department
+
+     * 负责部门（精确查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::status
+
+     * 审核状态（精确查询）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::settlementStatus
+
+     * 结算状态（精确查询）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::sortField
+
+     * 排序字段（如create_time、flight_date）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::sortOrder
+
+     * 排序方向（ascend-升序、descend-降序）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::current
+
+     * 当前页码（默认1）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataQueryRequest::pageSize
+
+     * 每页条数（默认10）
+     
+end note
+
+class com.airport.flightdelay.model.entity.SystemConfig {
+- Long id
+- String configKey
+- String configValue
+- String configDesc
+- Integer isEnabled
+- Date createTime
+- Date updateTime
+- Integer isDelete
+}
+note top of com.airport.flightdelay.model.entity.SystemConfig
+
+ * 系统配置表
+ * @TableName system_config
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.SystemConfig::id
+
+     * 配置ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.SystemConfig::configKey
+
+     * 配置键
+     
+end note
+note left of com.airport.flightdelay.model.entity.SystemConfig::configValue
+
+     * 配置值
+     
+end note
+note right of com.airport.flightdelay.model.entity.SystemConfig::configDesc
+
+     * 配置描述
+     
+end note
+note left of com.airport.flightdelay.model.entity.SystemConfig::isEnabled
+
+     * 是否启用
+     
+end note
+note right of com.airport.flightdelay.model.entity.SystemConfig::createTime
+
+     * 创建时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.SystemConfig::updateTime
+
+     * 更新时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.SystemConfig::isDelete
+
+     * 是否删除
+     
+end note
+
+interface com.airport.flightdelay.mapper.SettlementMapper {
+}
+note top of com.airport.flightdelay.mapper.SettlementMapper
+
+* @author ASUS
+* @description 针对表【settlement(结算记录表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:10:23
+* @Entity com.airport.flightdelay.model.entity.Settlement
+
+end note
+
+class com.airport.flightdelay.model.dto.user.UserRegisterRequest {
+- {static} long serialVersionUID
+- String userAccount
+- String userPassword
+- String checkPassword
+}
+note left of com.airport.flightdelay.model.dto.user.UserRegisterRequest::userAccount
+
+     * 账号
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserRegisterRequest::userPassword
+
+     * 密码
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserRegisterRequest::checkPassword
+
+     * 确认密码
+     
+end note
+
+class com.airport.flightdelay.model.dto.user.UserUpdateRequest {
+- Long id
+- String userName
+- String userAvatar
+- String userProfile
+- String userRole
+- {static} long serialVersionUID
+}
+note left of com.airport.flightdelay.model.dto.user.UserUpdateRequest::id
+
+     * id
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserUpdateRequest::userName
+
+     * 用户昵称
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserUpdateRequest::userAvatar
+
+     * 用户头像
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserUpdateRequest::userProfile
+
+     * 简介
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserUpdateRequest::userRole
+
+     * 用户角色：user/admin
+     
+end note
+
+class com.airport.flightdelay.service.impl.AirlineServiceImpl {
++ Airline getByAirlineCode(String)
++ List<Airline> getByAirlineName(String)
++ Page<Airline> getAirlinePage(Page<Airline>)
++ Page<Airline> searchAirlines(Page<Airline>,String,String,String)
++ Airline createAirline(Airline)
++ boolean updateAirlineInfo(Long,String,String,String)
++ boolean updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
++ boolean batchUpdatePriceStandards(List<Long>,String,BigDecimal)
++ boolean isAirlineCodeUnique(String,Long)
++ List<Airline> getAllValidAirlines()
++ List<Airline> getByContactInfo(String,String)
++ AirlineStatistics getAirlineStatistics()
++ boolean importAirlines(List<Airline>)
++ List<Airline> exportAirlines()
++ List<Airline> getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+- boolean hasContactInfo(Airline)
+- BigDecimal calculateAveragePrice(List<Airline>,java.util.function.Function<Airline,BigDecimal>)
+- void setDefaultPrices(Airline)
+- String getPriceColumn(String)
++ List<Airline> getByAirlineCodes(List<String>)
++ boolean updateAirlineBasicInfo(Long,String,String,String,String)
++ PriceStatistics getPriceStatistics()
+- BigDecimal calculateAverage(List<BigDecimal>)
+}
+note top of com.airport.flightdelay.service.impl.AirlineServiceImpl
+
+ * 航空公司业务逻辑实现类
+ * 处理航空公司信息的CRUD、查询、统计分析、批量导入导出等核心业务逻辑，包含数据校验、业务规则校验及数据库交互
+ * 继承MyBatis-Plus的ServiceImpl，复用基础CRUD方法，同时扩展自定义业务逻辑
+ 
+end note
+
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::getByAirlineCode(String)
+
+     * 根据航空公司代码查询航空公司信息
+     * @param airlineCode 航空公司代码（如"CA"），不允许为空
+     * @return 匹配的未删除航空公司实体，不存在则返回null
+     * @throws BusinessException 若航空公司代码为空，抛出参数错误异常
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::getByAirlineName(String)
+
+     * 根据航空公司名称模糊查询列表
+     * @param airlineName 航空公司名称（支持部分匹配），不允许为空
+     * @return 匹配的未删除航空公司列表，按代码升序排序
+     * @throws BusinessException 若名称为空，抛出参数错误异常
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::getAirlinePage(Page<Airline>)
+
+     * 分页查询航空公司列表
+     * @param page 分页参数，包含当前页、每页数量等信息
+     * @return 分页结果，包含总记录数、当前页数据列表
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::searchAirlines(Page<Airline>,String,String,String)
+
+     * 分页查询航空公司列表，支持根据代码、名称、联系电话模糊查询
+     * @param page 分页参数，包含当前页、每页数量等信息
+     * @param airlineCode 航空公司代码（支持模糊查询），可选
+     * @param airlineName 航空公司名称（支持模糊查询），可选
+     * @param contactPhone 联系电话（支持模糊查询），可选
+     * @return 分页结果，包含总记录数、当前页数据列表
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::createAirline(Airline)
+
+     * 创建航空公司
+     * @param airline 航空公司实体，包含航空公司代码、名称、联系人、联系电话、联系邮箱、餐食价格、住宿价格、交通价格等信息
+     * @return 创建成功的航空公司实体
+     * @throws BusinessException 若参数错误（如必填字段为空、航空公司代码重复），抛出业务异常
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::updateAirlineInfo(Long,String,String,String)
+
+     * 更新航空公司信息
+     * @param airlineId 航空公司ID，用于定位要更新的航空公司
+     * @param contactPerson 联系人，可选，若有值则更新
+     * @param contactPhone 联系电话，可选，若有值则更新
+     * @param contactEmail 联系邮箱，可选，若有值则更新
+     * @return 更新成功返回true，否则返回false
+     * @throws BusinessException 若航空公司不存在或已被删除，抛出业务异常
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::updatePriceStandards(Long,BigDecimal,BigDecimal,BigDecimal,BigDecimal,BigDecimal)
+
+     * 更新航空公司的价格标准
+     * @param airlineId 航空公司ID，用于定位要更新的航空公司
+     * @param economyMealPrice 经济舱餐食标准价格，可选，若有值则更新
+     * @param firstClassMealPrice 头等舱餐食标准价格，可选，若有值则更新
+     * @param crewMealPrice 机组餐食标准价格，可选，若有值则更新
+     * @param accommodationPrice 住宿标准价格，可选，若有值则更新
+     * @param transportPrice 交通标准价格，可选，若有值则更新
+     * @return 更新成功返回true，否则返回false
+     * @throws BusinessException 若航空公司不存在或已被删除，抛出业务异常
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::batchUpdatePriceStandards(List<Long>,String,BigDecimal)
+
+     * 批量更新航空公司的价格标准
+     * @param airlineIds 航空公司ID列表，用于定位要更新的航空公司
+     * @param priceType 价格类型，可选值包括：ECONOMY_MEAL（经济舱餐食）、FIRST_CLASS_MEAL（头等舱餐食）、CREW_MEAL（机组餐食）、ACCOMMODATION（住宿）、TRANSPORT（交通）
+     * @param newPrice 新的价格标准，若有值则更新
+     * @return 更新成功返回true，否则返回false
+     * @throws BusinessException 若航空公司不存在或已被删除，抛出业务异常
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::isAirlineCodeUnique(String,Long)
+
+     * 检查航空公司代码是否唯一
+     * @param airlineCode 航空公司代码，用于检查唯一性
+     * @param excludeId 排除的航空公司ID，若指定则在检查时排除该ID对应的航空公司
+     * @return 如果代码唯一则返回true，否则返回false
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::getAllValidAirlines()
+
+     * 获取所有有效航空公司
+     * @return 有效航空公司列表，按航空公司代码升序排序
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::getByContactInfo(String,String)
+
+     * 根据联系人信息获取航空公司列表
+     * @param contactPerson 联系人姓名，可选，若有值则根据姓名模糊查询
+     * @param contactPhone 联系人电话，可选，若有值则根据电话模糊查询
+     * @return 符合条件的航空公司列表，按航空公司代码升序排序
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::getAirlineStatistics()
+
+     * 获取航空公司统计信息
+     * @return 航空公司统计信息，包括总数量、有效数量、平均价格等
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::importAirlines(List<Airline>)
+
+     * 导入航空公司数据
+     * @param airlineList 航空公司数据列表，包含要导入的航空公司信息
+     * @return 如果导入成功则返回true，否则返回false
+     * @throws BusinessException 若导入数据为空、代码或名称为空、或存在重复的航空公司代码，则抛出业务异常
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::exportAirlines()
+
+     * 导出所有有效航空公司数据
+     * @return 有效航空公司列表，按航空公司代码升序排序
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::getAirlinesByPriceRange(String,BigDecimal,BigDecimal)
+
+     * 根据价格范围获取航空公司列表
+     * @param priceType 价格类型，可选值：economyMealPrice、firstClassMealPrice、crewMealPrice、accommodationPrice、transportPrice
+     * @param minPrice 最小价格，必须小于等于maxPrice
+     * @param maxPrice 最大价格，必须大于等于minPrice
+     * @return 符合价格范围的航空公司列表，按航空公司代码升序排序
+     * @throws BusinessException 若价格类型为空、或价格范围为空、或最小价格大于最大价格，则抛出业务异常
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::hasContactInfo(Airline)
+
+     * 检查是否有联系信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::calculateAveragePrice(List<Airline>,java.util.function.Function<Airline,BigDecimal>)
+
+     * 计算平均价格
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::setDefaultPrices(Airline)
+
+     * 设置默认价格
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::getPriceColumn(String)
+
+     * 获取价格字段名
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::getByAirlineCodes(List<String>)
+
+     * 根据航空公司代码列表查询
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::updateAirlineBasicInfo(Long,String,String,String,String)
+
+     * 更新航空公司基础信息
+     
+end note
+note right of com.airport.flightdelay.service.impl.AirlineServiceImpl::getPriceStatistics()
+
+     * 获取价格统计信息
+     
+end note
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl::calculateAverage(List<BigDecimal>)
+
+     * 计算平均值
+     
+end note
+
+class com.airport.flightdelay.service.impl.AirlineServiceImpl$PriceStatistics {
+- BigDecimal minEconomyPrice
+- BigDecimal maxEconomyPrice
+- BigDecimal avgEconomyPrice
++ BigDecimal getMinEconomyPrice()
++ void setMinEconomyPrice(BigDecimal)
++ BigDecimal getMaxEconomyPrice()
++ void setMaxEconomyPrice(BigDecimal)
++ BigDecimal getAvgEconomyPrice()
++ void setAvgEconomyPrice(BigDecimal)
+}
+note top of com.airport.flightdelay.service.impl.AirlineServiceImpl$PriceStatistics
+
+     * 价格统计内部类
+     
+end note
+
+
+note left of com.airport.flightdelay.service.impl.AirlineServiceImpl$PriceStatistics::getMinEconomyPrice()
+ getter和setter方法
+end note
+
+class com.airport.flightdelay.exception.ThrowUtils {
++ {static} void throwIf(boolean,RuntimeException)
++ {static} void throwIf(boolean,com.airport.flightdelay.exception.ErrorCode)
++ {static} void throwIf(boolean,ErrorCode,String)
+}
+note top of com.airport.flightdelay.exception.ThrowUtils
+异常处理工具类
+end note
+
+note left of com.airport.flightdelay.exception.ThrowUtils::throwIf(boolean,RuntimeException)
+
+     * 条件成立则抛异常
+     *
+     * @param condition        条件
+     * @param runtimeException 异常
+     
+end note
+note right of com.airport.flightdelay.exception.ThrowUtils::throwIf(boolean,com.airport.flightdelay.exception.ErrorCode)
+
+     * 条件成立则抛异常
+     *
+     * @param condition 条件
+     * @param errorCode 错误码
+     
+end note
+note left of com.airport.flightdelay.exception.ThrowUtils::throwIf(boolean,ErrorCode,String)
+
+     * 条件成立则抛异常
+     *
+     * @param condition 条件
+     * @param errorCode 错误码
+     * @param message 错误信息
+     
+end note
+
+interface com.airport.flightdelay.constant.UserConstant {
+~ {static} String USER_LOGIN_STATE
+~ {static} String DEFAULT_ROLE
+~ {static} String ADMIN_ROLE
+}
+note left of com.airport.flightdelay.constant.UserConstant::USER_LOGIN_STATE
+
+     * 用户登录态键
+     
+end note
+note right of com.airport.flightdelay.constant.UserConstant::DEFAULT_ROLE
+
+     * 默认角色
+     
+end note
+note left of com.airport.flightdelay.constant.UserConstant::ADMIN_ROLE
+
+     * 管理员角色
+     
+end note
+
+class com.airport.flightdelay.model.vo.DelayDataVO {
+- Long id
+- String delayNumber
+- String flightNumber
+- LocalDate flightDate
+- String airline
+- String delayReason
+- String serviceReason
+- String personType
+- String cabinType
+- String serviceItem
+- Integer personCount
+- Integer times
+- Integer roomCount
+- BigDecimal unitPrice
+- BigDecimal totalAmount
+- BigDecimal taxRate
+- BigDecimal taxAmount
+- BigDecimal finalAmount
+- String costId
+- String authNumber
+- String department
+- String hotel
+- String status
+- String settlementStatus
+- LocalDateTime settlementTime
+- String createdBy
+- String reviewedBy
+- String settledBy
+- LocalDateTime createTime
+- LocalDateTime updateTime
+}
+note top of com.airport.flightdelay.model.vo.DelayDataVO
+ 延误数据VO
+end note
+
+
+interface com.airport.flightdelay.service.SettlementDetailService {
+~ List<SettlementDetail> getBySettlementNumber(String)
+~ List<SettlementDetail> getByDelayNumber(String)
+~ List<SettlementDetail> getByFlightNumber(String)
+~ List<SettlementDetail> getByFlightDate(Date)
+~ List<SettlementDetail> getByServiceItem(String)
+~ List<SettlementDetail> getByPersonType(String)
+~ Page<SettlementDetail> getSettlementDetailPage(Page<SettlementDetail>)
+~ boolean batchUpdateSettlementDetails(List<SettlementDetail>)
+~ boolean updateAmountInfo(Long,BigDecimal,Integer,Integer,BigDecimal)
+~ SettlementStatistics getSettlementStatistics(Date,Date)
+~ Page<SettlementDetail> searchSettlementDetails(Page<SettlementDetail>,String,String,String,Date,String,String)
+~ boolean batchCreateSettlementDetails(List<SettlementDetail>)
+~ Map<String,BigDecimal> getAmountSummaryByDelayNumber(String)
+~ List<SettlementDetail> getByFlightNumberAndDate(String,Date)
+~ BigDecimal calculateTotalAmount(BigDecimal,Integer,Integer)
+~ BigDecimal calculateFinalAmount(BigDecimal,BigDecimal)
+}
+note top of com.airport.flightdelay.service.SettlementDetailService
+
+ * @author ASUS
+ * @description 针对表【settlement_detail(结算明细表)】的数据库操作Service
+ * @createDate 2025-09-17 10:10:40
+ 
+end note
+
+note left of com.airport.flightdelay.service.SettlementDetailService::getBySettlementNumber(String)
+
+     * 根据结算单号查询结算明细
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::getByDelayNumber(String)
+
+     * 根据延误结算单号查询结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::getByFlightNumber(String)
+
+     * 根据航班号查询结算明细
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::getByFlightDate(Date)
+
+     * 根据航班日期查询结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::getByServiceItem(String)
+
+     * 根据收费项目查询结算明细
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::getByPersonType(String)
+
+     * 根据人员类别查询结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::getSettlementDetailPage(Page<SettlementDetail>)
+
+     * 分页查询结算明细
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::batchUpdateSettlementDetails(List<SettlementDetail>)
+
+     * 批量更新结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::updateAmountInfo(Long,BigDecimal,Integer,Integer,BigDecimal)
+
+     * 更新金额信息
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::getSettlementStatistics(Date,Date)
+
+     * 获取结算统计信息
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::searchSettlementDetails(Page<SettlementDetail>,String,String,String,Date,String,String)
+
+     * 根据多个条件搜索结算明细
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::batchCreateSettlementDetails(List<SettlementDetail>)
+
+     * 批量创建结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::getAmountSummaryByDelayNumber(String)
+
+     * 根据延误结算单号获取总金额统计
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::getByFlightNumberAndDate(String,Date)
+
+     * 获取某个航班日期的结算明细
+     
+end note
+note left of com.airport.flightdelay.service.SettlementDetailService::calculateTotalAmount(BigDecimal,Integer,Integer)
+
+     * 计算总金额（根据单价、数量、次数自动计算）
+     
+end note
+note right of com.airport.flightdelay.service.SettlementDetailService::calculateFinalAmount(BigDecimal,BigDecimal)
+
+     * 计算最终金额（总金额 + 税费）
+     
+end note
+
+class com.airport.flightdelay.service.SettlementDetailService$SettlementStatistics {
+- long totalDetails
+- Map<String,Long> serviceItemCount
+- Map<String,Long> personTypeCount
+- BigDecimal totalAmountSum
+- BigDecimal totalTaxAmountSum
+- BigDecimal totalFinalAmountSum
++ long getTotalDetails()
++ void setTotalDetails(long)
++ Map<String,Long> getServiceItemCount()
++ void setServiceItemCount(Map<String,Long>)
++ Map<String,Long> getPersonTypeCount()
++ void setPersonTypeCount(Map<String,Long>)
++ BigDecimal getTotalAmountSum()
++ void setTotalAmountSum(BigDecimal)
++ BigDecimal getTotalTaxAmountSum()
++ void setTotalTaxAmountSum(BigDecimal)
++ BigDecimal getTotalFinalAmountSum()
++ void setTotalFinalAmountSum(BigDecimal)
+}
+note top of com.airport.flightdelay.service.SettlementDetailService$SettlementStatistics
+ 内部统计类
+end note
+
+
+note left of com.airport.flightdelay.service.SettlementDetailService$SettlementStatistics::getTotalDetails()
+ getter和setter方法
+end note
+
+interface com.airport.flightdelay.mapper.AirlineMapper {
+}
+note top of com.airport.flightdelay.mapper.AirlineMapper
+
+* @author ASUS
+* @description 针对表【airline(航空公司表)】的数据库操作Mapper
+* @createDate 2025-09-17 10:07:02
+* @Entity generator_airline.domain.Airline
+
+end note
+
+class com.airport.flightdelay.controller.SettlementDetailController {
+- SettlementDetailService settlementDetailService
++ BaseResponse<List<SettlementDetail>> getBySettlementNumber(String)
++ BaseResponse<List<SettlementDetail>> getByDelayNumber(String)
++ BaseResponse<List<SettlementDetail>> getByFlightNumber(String)
++ BaseResponse<List<SettlementDetail>> getByFlightDate(Date)
++ BaseResponse<Page<SettlementDetail>> getSettlementDetailPage(long,long)
++ BaseResponse<SettlementDetailService.SettlementStatistics> getSettlementStatistics(Date,Date)
++ BaseResponse<Boolean> updateAmountInfo(Long,BigDecimal,Integer,Integer,BigDecimal)
++ BaseResponse<Page<SettlementDetail>> searchSettlementDetails(long,long,String,String,String,Date,String,String)
++ BaseResponse<Boolean> batchCreateSettlementDetails(List<SettlementDetail>)
++ BaseResponse<Map<String,BigDecimal>> getAmountSummaryByDelayNumber(String)
++ BaseResponse<List<SettlementDetail>> getByFlightNumberAndDate(String,Date)
++ BaseResponse<BigDecimal> calculateTotalAmount(BigDecimal,Integer,Integer)
++ BaseResponse<BigDecimal> calculateFinalAmount(BigDecimal,BigDecimal)
+}
+
+
+class com.airport.flightdelay.common.PageRequest {
+- int current
+- int pageSize
+- String sortField
+- String sortOrder
+}
+note top of com.airport.flightdelay.common.PageRequest
+分页请求类
+end note
+
+note left of com.airport.flightdelay.common.PageRequest::current
+当前页号
+end note
+note right of com.airport.flightdelay.common.PageRequest::pageSize
+页面大小
+end note
+note left of com.airport.flightdelay.common.PageRequest::sortField
+排序字段
+end note
+note right of com.airport.flightdelay.common.PageRequest::sortOrder
+排序顺序（默认升序）
+end note
+
+class com.airport.flightdelay.model.dto.DelayData.DelayDataReviewRequest {
+- Long id
+- String action
+- String reviewComments
+}
+note top of com.airport.flightdelay.model.dto.DelayData.DelayDataReviewRequest
+
+ * 延误数据审核请求DTO，用于接收前端审核延误数据的参数（通过/驳回）
+ 
+end note
+
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataReviewRequest::id
+
+     * 主键ID（必传，用于定位数据）
+     
+end note
+note right of com.airport.flightdelay.model.dto.DelayData.DelayDataReviewRequest::action
+
+     * 审核操作（APPROVE-通过、REJECT-驳回）
+     
+end note
+note left of com.airport.flightdelay.model.dto.DelayData.DelayDataReviewRequest::reviewComments
+
+     * 审核备注（可选，如驳回原因）
+     
+end note
+
+interface com.airport.flightdelay.service.DictionaryService {
+~ List<Dictionary> getDictByType(String)
+~ String getDictValue(String,String)
+~ Map<String,List<Dictionary>> getAllDictMap()
+~ boolean toggleDictStatus(Long)
+~ Dictionary getDictByTypeAndCode(String,String)
+~ boolean updateDictSort(List<Long>,List<Integer>)
+}
+note left of com.airport.flightdelay.service.DictionaryService::getDictByType(String)
+
+     * 根据字典类型获取字典项列表
+     
+end note
+note right of com.airport.flightdelay.service.DictionaryService::getDictValue(String,String)
+
+     * 根据字典类型和编码获取字典值
+     
+end note
+note left of com.airport.flightdelay.service.DictionaryService::getAllDictMap()
+
+     * 获取所有字典类型的映射
+     
+end note
+note right of com.airport.flightdelay.service.DictionaryService::toggleDictStatus(Long)
+
+     * 启用/禁用字典项
+     
+end note
+note left of com.airport.flightdelay.service.DictionaryService::getDictByTypeAndCode(String,String)
+
+     * 根据字典类型和编码获取字典项
+     
+end note
+note right of com.airport.flightdelay.service.DictionaryService::updateDictSort(List<Long>,List<Integer>)
+
+     * 批量更新字典项排序
+     
+end note
+
+class com.airport.flightdelay.service.impl.OperationLogServiceImpl {
+}
+note top of com.airport.flightdelay.service.impl.OperationLogServiceImpl
+
+* @author ASUS
+* @description 针对表【operation_log(操作日志表)】的数据库操作Service实现
+* @createDate 2025-09-17 10:10:12
+
+end note
+
+enum com.airport.flightdelay.exception.ErrorCode {
++  SUCCESS
++  PARAMS_ERROR
++  NOT_LOGIN_ERROR
++  NO_AUTH_ERROR
++  NOT_FOUND_ERROR
++  FORBIDDEN_ERROR
++  SYSTEM_ERROR
++  OPERATION_ERROR
+- int code
+- String message
+~ <<Create>> ErrorCode(int,String)
+}
+note left of com.airport.flightdelay.exception.ErrorCode::code
+状态码
+end note
+note right of com.airport.flightdelay.exception.ErrorCode::message
+信息
+end note
+
+
+interface com.airport.flightdelay.mapper.DelayDataMapper {
+~ DelayData findByFlightAndPersonType(String,LocalDate,String)
+~ IPage<DelayData> selectDelayDataPage(Page<DelayData>,Map<String,Object>)
+~ List<DelayData> selectForExport(Map<String,Object>)
+~ List<Map<String,Object>> getSettlementSummary(LocalDate,LocalDate)
+~ List<Map<String,Object>> countByStatus(LocalDate,LocalDate)
+~ List<Map<String,Object>> sumAmountByAirline(LocalDate,LocalDate)
+}
+note left of com.airport.flightdelay.mapper.DelayDataMapper::findByFlightAndPersonType(String,LocalDate,String)
+
+     * 根据航班号和日期查询延误数据
+     
+end note
+note right of com.airport.flightdelay.mapper.DelayDataMapper::selectDelayDataPage(Page<DelayData>,Map<String,Object>)
+
+     * 分页查询延误数据
+     
+end note
+note left of com.airport.flightdelay.mapper.DelayDataMapper::selectForExport(Map<String,Object>)
+
+     * 导出查询延误数据
+     
+end note
+note right of com.airport.flightdelay.mapper.DelayDataMapper::getSettlementSummary(LocalDate,LocalDate)
+
+     * 获取结算汇总统计
+     
+end note
+note left of com.airport.flightdelay.mapper.DelayDataMapper::countByStatus(LocalDate,LocalDate)
+
+     * 按状态统计延误数据数量
+     
+end note
+note right of com.airport.flightdelay.mapper.DelayDataMapper::sumAmountByAirline(LocalDate,LocalDate)
+
+     * 按航空公司统计金额
+     
+end note
+
+class com.airport.flightdelay.model.entity.SettlementDetail {
+- Long id
+- String settlementNumber
+- String delayNumber
+- String flightNumber
+- Date flightDate
+- String serviceItem
+- String personType
+- Integer quantity
+- Integer times
+- BigDecimal unitPrice
+- BigDecimal totalAmount
+- BigDecimal taxAmount
+- BigDecimal finalAmount
+- Date createTime
+- Date updateTime
+- Integer isDelete
+- String remark
++ Object getSettlementAmount()
++ String getSettlementStatus()
++ void setSettlementAmount(BigDecimal)
++ void setRemark(String)
++ void setSettlementStatus(String)
++ String getFlightId()
++ String getPersonId()
++ void setSettlementTime(LocalDateTime)
+}
+note top of com.airport.flightdelay.model.entity.SettlementDetail
+
+ * 结算明细表
+ * @TableName settlement_detail
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.SettlementDetail::id
+
+     * 结算明细ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::settlementNumber
+
+     * 结算单号
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::delayNumber
+
+     * 延误结算单号
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::flightNumber
+
+     * 航班号
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::flightDate
+
+     * 航班日期
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::serviceItem
+
+     * 收费项目
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::personType
+
+     * 人员类别
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::quantity
+
+     * 数量
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::times
+
+     * 次数
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::unitPrice
+
+     * 单价
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::totalAmount
+
+     * 总金额
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::taxAmount
+
+     * 税费
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::finalAmount
+
+     * 最终金额
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::createTime
+
+     * 创建时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.SettlementDetail::updateTime
+
+     * 更新时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.SettlementDetail::isDelete
+
+     * 是否删除
+     
+end note
+
+
+class com.airport.flightdelay.model.dto.user.UserQueryRequest {
+- Long id
+- String userName
+- String userAccount
+- String userProfile
+- String userRole
+- {static} long serialVersionUID
+}
+note left of com.airport.flightdelay.model.dto.user.UserQueryRequest::id
+
+     * id
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserQueryRequest::userName
+
+     * 用户昵称
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserQueryRequest::userAccount
+
+     * 账号
+     
+end note
+note right of com.airport.flightdelay.model.dto.user.UserQueryRequest::userProfile
+
+     * 简介
+     
+end note
+note left of com.airport.flightdelay.model.dto.user.UserQueryRequest::userRole
+
+     * 用户角色：user/admin/ban
+     
+end note
+
+class com.airport.flightdelay.model.entity.User {
+- Long id
+- String userAccount
+- String userPassword
+- String userName
+- String userAvatar
+- String userProfile
+- String userRole
+- String department
+- Date createTime
+- Date updateTime
+- Integer isDelete
+- {static} long serialVersionUID
+}
+note top of com.airport.flightdelay.model.entity.User
+
+ * 用户表
+ * @TableName user
+ 
+end note
+
+note left of com.airport.flightdelay.model.entity.User::id
+
+     * 用户ID
+     
+end note
+note right of com.airport.flightdelay.model.entity.User::userAccount
+
+     * 账号
+     
+end note
+note left of com.airport.flightdelay.model.entity.User::userPassword
+
+     * 密码
+     
+end note
+note right of com.airport.flightdelay.model.entity.User::userName
+
+     * 用户昵称
+     
+end note
+note left of com.airport.flightdelay.model.entity.User::userAvatar
+
+     * 用户头像
+     
+end note
+note right of com.airport.flightdelay.model.entity.User::userProfile
+
+     * 用户简介
+     
+end note
+note left of com.airport.flightdelay.model.entity.User::userRole
+
+     * 用户角色：user/admin/finance/business
+     
+end note
+note right of com.airport.flightdelay.model.entity.User::department
+
+     * 所属部门
+     
+end note
+note left of com.airport.flightdelay.model.entity.User::createTime
+
+     * 创建时间
+     
+end note
+note right of com.airport.flightdelay.model.entity.User::updateTime
+
+     * 更新时间
+     
+end note
+note left of com.airport.flightdelay.model.entity.User::isDelete
+
+     * 是否删除
+     
+end note
+
+
+
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.UserMapper
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.FlightMapper
+com.airport.flightdelay.constant.DictConstant +.. com.airport.flightdelay.constant.DictConstant$DelayReason
+com.airport.flightdelay.constant.DictConstant +.. com.airport.flightdelay.constant.DictConstant$ServiceItem
+com.airport.flightdelay.constant.DictConstant +.. com.airport.flightdelay.constant.DictConstant$PersonType
+com.airport.flightdelay.service.DictionaryService <|.. com.airport.flightdelay.service.impl.DictionaryServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.DictionaryServiceImpl
+com.airport.flightdelay.service.SettlementService <|.. com.airport.flightdelay.service.impl.SettlementServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.SettlementServiceImpl
+com.airport.flightdelay.service.SettlementDetailService <|.. com.airport.flightdelay.service.impl.SettlementDetailServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.SettlementDetailServiceImpl
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.SystemConfigMapper
+com.airport.flightdelay.service.DelayDataService <|.. com.airport.flightdelay.service.impl.DelayDataServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.DelayDataServiceImpl
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserAddRequest
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserVO
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserLoginRequest
+java.io.Serializable <|.. com.airport.flightdelay.common.DeleteRequest
+java.io.Serializable <|.. com.airport.flightdelay.model.vo.LoginUserVO
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.UserService
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.OperationLogService
+com.airport.flightdelay.exception.RuntimeException <|-- com.airport.flightdelay.exception.BusinessException
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.SystemConfigService
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.OperationLogMapper
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.SettlementService
+com.airport.flightdelay.service.SettlementService +.. com.airport.flightdelay.service.SettlementService$SettlementStatistics
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.AirlineService
+com.airport.flightdelay.service.AirlineService +.. com.airport.flightdelay.service.AirlineService$AirlineStatistics
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.SettlementDetailMapper
+com.airport.flightdelay.service.UserService <|.. com.airport.flightdelay.service.impl.UserServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.UserServiceImpl
+com.airport.flightdelay.service.FlightService <|.. com.airport.flightdelay.service.impl.FlightServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.FlightServiceImpl
+org.springframework.context.ApplicationContextAware <|.. com.airport.flightdelay.utils.SpringContextHolder
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.DictionaryMapper
+com.airport.flightdelay.service.SystemConfigService <|.. com.airport.flightdelay.service.impl.SystemConfigServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.SystemConfigServiceImpl
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.FlightService
+com.airport.flightdelay.service.FlightService +.. com.airport.flightdelay.service.FlightService$FlightStatistics
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.DelayDataService
+java.io.Serializable <|.. com.airport.flightdelay.common.BaseResponse
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.SettlementMapper
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserRegisterRequest
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserUpdateRequest
+com.airport.flightdelay.service.AirlineService <|.. com.airport.flightdelay.service.impl.AirlineServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.AirlineServiceImpl
+com.airport.flightdelay.service.impl.AirlineServiceImpl +.. com.airport.flightdelay.service.impl.AirlineServiceImpl$PriceStatistics
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.SettlementDetailService
+com.airport.flightdelay.service.SettlementDetailService +.. com.airport.flightdelay.service.SettlementDetailService$SettlementStatistics
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.AirlineMapper
+com.baomidou.mybatisplus.extension.service.IService <|-- com.airport.flightdelay.service.DictionaryService
+com.airport.flightdelay.service.OperationLogService <|.. com.airport.flightdelay.service.impl.OperationLogServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.airport.flightdelay.service.impl.OperationLogServiceImpl
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.airport.flightdelay.mapper.DelayDataMapper
+java.io.Serializable <|.. com.airport.flightdelay.model.dto.user.UserQueryRequest
+com.airport.flightdelay.common.PageRequest <|-- com.airport.flightdelay.model.dto.user.UserQueryRequest
+@enduml

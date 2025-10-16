@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.UserMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <!-- 列表场景：前端展示基本信息（无敏感信息） -->
+    <sql id="User_List_Column">
+        userId,
+        userAccount,
+        userName,
+        userAvatar,
+        userRole,
+        department
+    </sql>
+
+    <!-- 详情场景：用户资料展示（不含密码） -->
+    <sql id="User_Detail_Column">
+        userId,
+        userAccount,
+        userName,
+        userAvatar,
+        userProfile,
+        userRole,
+        department
+    </sql>
+
+    <!-- 敏感场景：管理员操作（含密码） -->
+    <sql id="User_Sensitive_Column">
+        ${User_Detail_Column},
+        userPassword
+    </sql>
+
+    <!-- 审计场景：含时间和删除状态 -->
+    <sql id="User_Audit_Column">
+        createTime,
+        updateTime,
+        isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="UserListResultMap" type="com.airport.flightdelay.model.entity.User">
+        <id property="userId" column="userId" />
+        <result property="userAccount" column="userAccount" />
+        <result property="userName" column="userName" />
+        <result property="userAvatar" column="userAvatar" />
+        <result property="userRole" column="userRole" />
+        <result property="department" column="department" />
+    </resultMap>
+
+    <resultMap id="UserDetailResultMap" type="com.airport.flightdelay.model.entity.User" extends="UserListResultMap">
+        <result property="userProfile" column="userProfile" />
+    </resultMap>
+
+    <resultMap id="UserSensitiveResultMap" type="com.airport.flightdelay.model.entity.User" extends="UserDetailResultMap">
+        <result property="userPassword" column="userPassword" />
+    </resultMap>
+
+    <resultMap id="UserAuditResultMap" type="com.airport.flightdelay.model.entity.User" extends="UserDetailResultMap">
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <!-- 场景化查询示例 -->
+    <select id="listUserForFront" resultMap="UserListResultMap">
+        SELECT
+        <include refid="User_List_Column" />
+        FROM
+        user
+        WHERE
+        isDelete = 0
+        ORDER BY
+        userName ASC
+    </select>
+
+    <select id="getUserForProfile" parameterType="java.lang.Long" resultMap="UserDetailResultMap">
+        SELECT
+        <include refid="User_Detail_Column" />
+        FROM
+        user
+        WHERE
+        userId = #{userId}
+        AND isDelete = 0
+    </select>
+
+    <select id="getUserForAdmin" parameterType="java.lang.Long" resultMap="UserSensitiveResultMap">
+        SELECT
+        <include refid="User_Sensitive_Column" />,
+        <include refid="User_Audit_Column" />
+        FROM
+        user
+        WHERE
+        userId = #{userId}
+        AND isDelete = 0
+    </select>
+
+</mapper>

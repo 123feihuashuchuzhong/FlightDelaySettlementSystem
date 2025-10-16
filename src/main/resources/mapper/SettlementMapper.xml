@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.airport.flightdelay.mapper.SettlementMapper">
+
+    <!-- 场景化SQL字段片段 -->
+    <sql id="Settlement_List_Column">
+        settlementId, settlementNumber, airline, settlementDate,
+        startDate, endDate, finalAmount, status
+    </sql>
+
+    <sql id="Settlement_Detail_Column">
+        ${Settlement_List_Column}, totalAmount, taxAmount, remarks
+    </sql>
+
+    <sql id="Settlement_Audit_Column">
+        ${Settlement_Detail_Column}, createdBy, completedBy, completeTime,
+        createTime, updateTime, isDelete
+    </sql>
+
+    <!-- 场景化resultMap -->
+    <resultMap id="SettlementListResultMap" type="com.airport.flightdelay.model.entity.Settlement">
+        <id property="settlementId" column="settlementId" />
+        <result property="settlementNumber" column="settlementNumber" />
+        <result property="airline" column="airline" />
+        <result property="settlementDate" column="settlementDate" />
+        <result property="startDate" column="startDate" />
+        <result property="endDate" column="endDate" />
+        <result property="finalAmount" column="finalAmount" />
+        <result property="status" column="status" />
+    </resultMap>
+
+    <resultMap id="SettlementDetailResultMap" type="com.airport.flightdelay.model.entity.Settlement"
+               extends="SettlementListResultMap">
+        <result property="totalAmount" column="totalAmount" />
+        <result property="taxAmount" column="taxAmount" />
+        <result property="remarks" column="remarks" />
+    </resultMap>
+
+    <resultMap id="SettlementAuditResultMap" type="com.airport.flightdelay.model.entity.Settlement"
+               extends="SettlementDetailResultMap">
+        <result property="createdBy" column="createdBy" />
+        <result property="completedBy" column="completedBy" />
+        <result property="completeTime" column="completeTime" />
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <!-- 场景化查询 -->
+    <select id="listSettlements" resultMap="SettlementListResultMap">
+        SELECT <include refid="Settlement_List_Column" />
+        FROM settlement
+        WHERE isDelete = 0
+        ORDER BY settlementDate DESC
+    </select>
+
+    <select id="getSettlementDetail" parameterType="java.lang.Long" resultMap="SettlementDetailResultMap">
+        SELECT <include refid="Settlement_Detail_Column" />
+        FROM settlement
+        WHERE settlementId = #{settlementId}
+        AND isDelete = 0
+    </select>
+</mapper>
